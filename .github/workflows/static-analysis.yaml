@@ -33,7 +33,7 @@ jobs:
 
       - name: Use example env
         run: |
-          cp "${GITHUB_WORKSPACE}/.env.example" "${GITHUB_WORKSPACE/.env"
+          cp "${GITHUB_WORKSPACE}/.env.example" "${GITHUB_WORKSPACE}/.env"
 
       - name: Composer
         uses: php-actions/composer@v6
