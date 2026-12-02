@@ -7,4 +7,15 @@ stof_doctrine_extensions:
         default_file_path: "%kernel.project_dir%/public/uploads"
 
     orm:
-        default: ~
+        default:
+            tree: true
+            timestampable: true
+            translatable: false
+            blameable: false
+            sluggable: false
+            loggable: false
+            ip_traceable: false
+            sortable: false
+            softdeleteable: true
+            uploadable: true
+            reference_integrity: false
