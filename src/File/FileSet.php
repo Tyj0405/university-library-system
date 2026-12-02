@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\File;
+
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+class FileSet
+{
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    public readonly ?int $id;
+
+    /** @var Collection<int, File> */
+    #[ORM\OneToMany(targetEntity: File::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $files;
+}
