@@ -17,7 +17,6 @@ use Gedmo\Mapping\Annotation as Gedmo;
     'edition' => EditionIdentifierType::class,
     'author' => AuthorIdentifierType::class
 ])]
-#[ORM\UniqueConstraint(columns: ['parent_id', 'child_order'])]
 abstract class IdentifierType
 {
     public function __construct(?int $id = null)
