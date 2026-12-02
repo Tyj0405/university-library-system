@@ -18,6 +18,8 @@ jobs:
 
       - name: Psalm
         uses: docker://ghcr.io/psalm/psalm-github-actions
+        with:
+          php_version: "8.5"
 
   phpstan:
     name: PHPStan
