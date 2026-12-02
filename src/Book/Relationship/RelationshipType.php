@@ -14,8 +14,8 @@ use Gedmo\Mapping\Annotation as Gedmo;
 #[ORM\InheritanceType('SINGLE_TABLE')]
 #[ORM\DiscriminatorColumn(name: 'entity_type', type: 'string')]
 #[ORM\DiscriminatorMap([
-    'work_author' => SeriesAuthorRelationshipType::class,
-    'work_series' => WorkEditionRelationshipType::class,
+    'work_author' => WorkAuthorRelationshipType::class,
+    'work_series' => WorkSeriesRelationshipType::class,
     'work_edition' => WorkEditionRelationshipType::class,
     'series_author' => SeriesAuthorRelationshipType::class
 ])]
