@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Auth;
+
+use Symfony\Component\Form\Attribute\AsFormType;
+use Symfony\Component\Form\Attribute\FormField;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Validator\Constraints as Assert;
+
+#[AsFormType]
+final class ResetPasswordRequestDto
+{
+    #[FormField(EmailType::class, [
+        'attr' => ['autocomplete' => 'email']
+    ])]
+    #[Assert\NotBlank(message: 'Please enter your email')]
+    public string $email;
+}
