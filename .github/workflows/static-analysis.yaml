@@ -19,6 +19,8 @@ jobs:
       - name: Psalm
         uses: docker://ghcr.io/psalm/psalm-github-actions
         with:
+          composer_ignore_platform_reqs: true
+          composer_require_dev: true
           php_version: "8.5"
 
   phpstan:
