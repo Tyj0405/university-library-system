@@ -1,8 +1,11 @@
 name: Static Analysis
 on:
   pull_request: ~
+
 permissions:
   contents: read
+  packages: read
+
 jobs:
   psalm:
     name: Psalm
@@ -28,6 +31,10 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+
+      - name: Use example env
+        run: |
+          cp "${GITHUB_WORKSPACE}/.env.example" ${GITHUB_WORKSPACE/.env"
 
       - name: Composer
         uses: php-actions/composer@v6
