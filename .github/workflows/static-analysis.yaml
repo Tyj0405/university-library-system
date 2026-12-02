@@ -18,6 +18,8 @@ jobs:
 
       - name: Psalm
         uses: docker://ghcr.io/psalm/psalm-github-actions
+        with:
+          php_version: "8.5"
 
   phpstan:
     name: PHPStan
@@ -33,7 +35,7 @@ jobs:
 
       - name: Use example env
         run: |
-          cp "${GITHUB_WORKSPACE}/.env.example" "${GITHUB_WORKSPACE/.env"
+          cp "${GITHUB_WORKSPACE}/.env.example" "${GITHUB_WORKSPACE}/.env"
 
       - name: Composer
         uses: php-actions/composer@v6
