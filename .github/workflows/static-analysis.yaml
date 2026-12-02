@@ -16,12 +16,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Psalm
-        uses: docker://ghcr.io/psalm/psalm-github-actions
-        with:
-          composer_ignore_platform_reqs: true
-          composer_require_dev: true
-          php_version: "8.5"
+      - name: Use example env
+        run: |
+          cp "${GITHUB_WORKSPACE}/.env.example" "${GITHUB_WORKSPACE}/.env"
+
+      - name: Composer
+        uses: php-actions/composer@v6
+
+      - name: Run psalm
+        run: ./vendor/bin/psalm -c psalm.xml
 
   phpstan:
     name: PHPStan
