@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Auth;
+namespace App\Auth\Controller;
 
+use App\Account\User;
+use App\Auth\ChangePasswordDto;
+use App\Auth\ResetPasswordRequestDto;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -42,14 +45,13 @@ class ResetPasswordController extends AbstractController
     #[Route('/', name: 'app_forgot_password_request')]
     public function request(Request $request, MailerInterface $mailer): Response
     {
-        $form = $this->createForm(ResetPasswordRequestFormType::class);
+        $resetPasswordRequestDto = new ResetPasswordRequestDto();
+
+        $form = $this->createForm(ResetPasswordRequestDto::class, $resetPasswordRequestDto);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            /** @var string $email */
-            $email = $form->get('email')->getData();
-
-            return $this->processSendingPasswordResetEmail($email, $mailer);
+            return $this->processSendingPasswordResetEmail($resetPasswordRequestDto->email, $mailer);
         }
 
         return $this->render('security/login_password_reset.html.twig', [
@@ -106,19 +108,18 @@ class ResetPasswordController extends AbstractController
             return $this->redirectToRoute('app_forgot_password_request');
         }
 
+        $changePasswordDto = new ChangePasswordDto();
+
         // The token is valid; allow the user to change their password.
-        $form = $this->createForm(ChangePasswordFormType::class);
+        $form = $this->createForm(ChangePasswordDto::class, $changePasswordDto);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             // A password reset token should be used only once, remove it.
             $this->resetPasswordHelper->removeResetRequest($token);
 
-            /** @var string $plainPassword */
-            $plainPassword = $form->get('plainPassword')->getData();
-
             // Encode(hash) the plain password, and set it.
-            $user->password = $passwordHasher->hashPassword($user, $plainPassword);
+            $user->password = $passwordHasher->hashPassword($user, $changePasswordDto->plainPassword);
             $this->entityManager->flush();
 
             // The session is cleaned up after the password has been changed.

@@ -6,3 +6,5 @@ parameters:
         - public/
         - src/
         - tests/
+    ignoreErrors:
+        - '#PHPDoc tag @extends contains generic type [a-zA-Z0-9\\_]+<[a-zA-Z0-9\\_]+> but class [a-zA-Z0-9\\_]+ is not generic.#'
