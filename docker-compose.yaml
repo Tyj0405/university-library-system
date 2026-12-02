@@ -58,6 +58,7 @@ services:
     volumes:
       - ./var/frankenphp/data:/data
       - ./var/frankenphp/config:/config
+      - ./var/frankenphp/uploads:/app/public/uploads
     ports:
       - "80:80/tcp"
       - "443:443/tcp"
