@@ -4,7 +4,6 @@ on:
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
   psalm:
@@ -18,7 +17,7 @@ jobs:
           persist-credentials: false
 
       - name: Psalm
-        uses: docker://ghcr.io/psalm/psalm-github-action
+        uses: docker://ghcr.io/psalm/psalm-github-actions
 
   phpstan:
     name: PHPStan
