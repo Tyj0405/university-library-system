@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Auth\Constraints;
 
 use Attribute;
+use Override;
 use Symfony\Component\Validator\Constraints as Assert;
 
 // https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#implement-proper-password-strength-controls
@@ -16,6 +17,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_METHOD | Attribute::IS_REPEATABLE)]
 final class Password extends Assert\Compound
 {
+    #[Override]
     protected function getConstraints(array $options): array
     {
         return [
