@@ -24,6 +24,10 @@
  * }>
  */
 return [
+    '@floating-ui/core' => ['version' => '1.8.0'],
+    '@floating-ui/dom' => ['version' => '1.8.0'],
+    '@floating-ui/utils' => ['version' => '0.2.12'],
+    '@floating-ui/utils/dom' => ['version' => '0.2.12'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@hotwired/turbo' => ['version' => '8.0.23'],
     '@popperjs/core' => ['version' => '2.11.8'],
@@ -34,8 +38,8 @@ return [
     '@zxcvbn-ts/language-common' => ['version' => '4.1.3'],
     '@zxcvbn-ts/language-en' => ['version' => '4.1.1'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
-    'bootstrap' => ['version' => '5.3.8'],
-    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.8', 'type' => 'css'],
+    'bootstrap' => ['version' => '6.0.0-alpha.2'],
+    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '6.0.0-alpha.2', 'type' => 'css'],
     'datatables.net' => ['version' => '3.1.5'],
     'datatables.net-dt' => ['version' => '3.1.5'],
     'datatables.net-dt/css/dataTables.dataTables.min.css' => ['version' => '3.1.5', 'type' => 'css'],
@@ -45,4 +49,6 @@ return [
     'select2' => ['version' => '4.1.0'],
     'select2/dist/css/select2.min.css' => ['version' => '4.1.0', 'type' => 'css'],
     'sweetalert2' => ['version' => '11.26.25'],
+    'vanilla-calendar-pro' => ['version' => '3.4.1'],
+    'vanilla-calendar-pro/styles/index.min.css' => ['version' => '3.4.1', 'type' => 'css'],
 ];
