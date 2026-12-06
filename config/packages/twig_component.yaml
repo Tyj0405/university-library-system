@@ -1,6 +1,15 @@
 # yaml-language-server: $schema=../schema.json
 twig_component:
-    anonymous_template_directory: 'components/'
+    anonymous_template_directory: '_default/components/'
     defaults:
         # Namespace & directory for components
-        App\Twig\Components\: 'components/'
+        App\Twig\Components\User\:
+            template_directory: 'user/components/'
+            name_prefix: User
+        App\Twig\Components\Admin\:
+            template_directory: 'admin/components/'
+            name_prefix: Admin
+        App\Twig\Components\Login\:
+            template_directory: 'login/components/'
+            name_prefix: Login
+        App\Twig\Components\Default\: '_default/components/'

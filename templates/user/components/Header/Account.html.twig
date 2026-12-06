@@ -1,0 +1,19 @@
+{% if app.user %}
+    <div>
+        <i class="nav-link fa-solid fa-user" role="button" data-bs-toggle="menu" aria-expanded="false">My Account</i>
+        <div class="menu">
+            <a class="menu-item" href="/account">My Account</a>
+            <a class="menu-item" href="/borrow/history">My Borrows</a>
+            <a class="menu-item" href="/facility/history">My Bookings</a>
+            <a class="menu-item" href="/enquiry/history">My Enquiries</a>
+            <a class="menu-item" href="/book/history">My Browsing History</a>
+            {% if 'ROLE_ADMIN' in app.user.roles %}
+                <a class="menu-item" href="/admin">Admin</a>
+            {% endif %}
+            <hr class="menu-divider">
+            <a class="menu-item" href="/logout">Logout</a>
+        </div>
+    </div>
+{% else %}
+    <twig:NavLink href="/login">Login</twig:NavLink>
+{% endif %}

@@ -4,6 +4,10 @@ twig:
     form_themes: ['bootstrap_5_layout.html.twig']
 
     paths:
+        'templates/_default': ~
+        'templates/user': User
+        'templates/admin': Admin
+        'templates/login': Login
         '%kernel.project_dir%/assets/images': images
         '%kernel.project_dir%/assets/styles': styles
 
