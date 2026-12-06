@@ -44,7 +44,6 @@ return [
     'datatables.net-dt' => ['version' => '3.1.5'],
     'datatables.net-dt/css/dataTables.dataTables.min.css' => ['version' => '3.1.5', 'type' => 'css'],
     'fastest-levenshtein' => ['version' => '1.0.16'],
-    'htmx.org' => ['version' => '2.0.11'],
     'jquery' => ['version' => '4.0.0'],
     'select2' => ['version' => '4.1.0'],
     'select2/dist/css/select2.min.css' => ['version' => '4.1.0', 'type' => 'css'],
