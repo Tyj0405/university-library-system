@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Symfony2PluginSettings">
+    <option name="pluginEnabled" value="true" />
+    <option name="profilerCsvPath" value="" />
+    <option name="twigNamespaces">
+      <list>
+        <twig_namespace custom="true" namespaceType="ADD_PATH" path="templates/_default" />
+        <twig_namespace custom="true" namespace="Admin" namespaceType="ADD_PATH" path="templates/admin" />
+        <twig_namespace custom="true" namespace="images" namespaceType="ADD_PATH" path="assets/images" />
+        <twig_namespace custom="true" namespace="Login" namespaceType="ADD_PATH" path="templates/login" />
+        <twig_namespace custom="true" namespace="styles" namespaceType="ADD_PATH" path="assets/styles" />
+        <twig_namespace custom="true" namespace="User" namespaceType="ADD_PATH" path="templates/user" />
+      </list>
+    </option>
+  </component>
+</project>
