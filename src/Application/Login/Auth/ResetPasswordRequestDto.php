@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Auth;
+namespace App\Application\Login\Auth;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Attribute\AsFormType;

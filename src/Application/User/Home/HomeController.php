@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Home;
+namespace App\Application\User\Home;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;

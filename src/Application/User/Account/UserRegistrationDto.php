@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Account;
+namespace App\Application\User\Account;
 
-use App\Application\Auth\Constraints as AuthAssert;
+use App\Application\Login\Auth\Constraints as AuthAssert;
 use Symfony\Component\Form\Attribute\AsFormType;
 use Symfony\Component\Form\Attribute\FormField;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
