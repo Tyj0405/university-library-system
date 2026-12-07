@@ -1,5 +1,44 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    {% block content %}{% endblock %}
+    <div class="hstack min-vh-100">
+        <twig:Admin:Sidebar>
+            <ul class="nav nav-fill d-flex mb-auto overflow-auto" style="--bs-nav-link-justify: start">
+                <li class="nav-item">
+                    <twig:NavLink href="/admin/book">
+                        <i class="fa-solid fa-book me-2"></i>
+                        Books
+                    </twig:NavLink>
+                </li>
+                <li class="nav-item">
+                    <twig:NavLink href="/admin/borrow">
+                        <i class="fa-solid fa-box-open me-2"></i>
+                        Borrows
+                    </twig:NavLink>
+                </li>
+                <li class="nav-item">
+                    <twig:NavLink href="/admin/facility">
+                        <i class="fa-solid fa-building me-2"></i>
+                        Facilities
+                    </twig:NavLink>
+                </li>
+                <li class="nav-item">
+                    <twig:NavLink href="/admin/enquiry">
+                        <i class="fa-solid fa-comment me-2"></i>
+                        Enquiries
+                    </twig:NavLink>
+                </li>
+                <li class="nav-item">
+                    <twig:NavLink href="/admin/user me-2">
+                        <i class="fa-solid fa-users me-2"></i>
+                        Users
+                    </twig:NavLink>
+                </li>
+            </ul>
+        </twig:Admin:Sidebar>
+
+        <main class="col-10 p-3">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 {% endblock %}
