@@ -20,6 +20,10 @@ class AliasSet
     #[ORM\Column]
     public readonly ?int $id;
 
+    #[ORM\OneToOne(targetEntity: AliasSet::class)]
+    #[ORM\JoinColumn(name: 'primary_id', referencedColumnName: 'id')]
+    public Alias $primary;
+
     /** @var Collection<int, Alias> */
     #[ORM\OneToMany(targetEntity: Alias::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $aliases;
