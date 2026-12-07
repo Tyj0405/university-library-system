@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0d471dd45f37f243299d4f6fdd497ccb",
+    "content-hash": "041aa49e6b69cfd579a86e0f56c26ca7",
     "packages": [
         {
             "name": "composer/semver",
@@ -1375,6 +1375,87 @@
             "published-time": "2026-11-22T22:05:57+00:00"
         },
         {
+            "name": "friendsofsymfony/jsrouting-bundle",
+            "version": "3.6.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle.git",
+                "reference": "c8af953b1a305e9d8d201f489023dc4ba6be053d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/FriendsOfSymfony/FOSJsRoutingBundle/zipball/c8af953b1a305e9d8d201f489023dc4ba6be053d",
+                "reference": "c8af953b1a305e9d8d201f489023dc4ba6be053d",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.0",
+                "symfony/console": "^5.4|^6.4|^7.3|^8.0",
+                "symfony/deprecation-contracts": "^2.1|^3.0",
+                "symfony/framework-bundle": "^5.4|^6.4|^7.3|^8.0",
+                "symfony/serializer": "^5.4|^6.4|^7.3|^8.0",
+                "willdurand/jsonp-callback-validator": "~1.1|^2.0"
+            },
+            "require-dev": {
+                "jakoch/phantomjs-installer": "^3",
+                "neronmoon/scriptsdev": "^0.1",
+                "symfony/expression-language": "^5.4|^6.4|^7.3|^8.0",
+                "symfony/phpunit-bridge": "^7.3|^8.0"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "scripts-dev": {
+                    "post-update-cmd": [
+                        "PhantomInstaller\\Installer::installPhantomJS"
+                    ],
+                    "post-install-cmd": [
+                        "PhantomInstaller\\Installer::installPhantomJS"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-master": "3.x-dev"
+                },
+                "jakoch/phantomjs-installer": {
+                    "cdnurl": "https://github.com/Medium/phantomjs/releases/download/v2.1.1/"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FOS\\JsRoutingBundle\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "William Durand",
+                    "email": "will+git@drnd.me"
+                },
+                {
+                    "name": "FriendsOfSymfony Community",
+                    "homepage": "https://github.com/friendsofsymfony/FOSJsRoutingBundle/contributors"
+                }
+            ],
+            "description": "A pretty nice way to expose your Symfony routing to client applications.",
+            "homepage": "http://friendsofsymfony.github.com",
+            "keywords": [
+                "Js Routing",
+                "javascript",
+                "routing"
+            ],
+            "support": {
+                "issues": "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle/issues",
+                "source": "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle/tree/3.6.1"
+            },
+            "time": "2025-11-04T21:03:25+00:00",
+            "published-time": "2025-11-04T21:03:57+00:00"
+        },
+        {
             "name": "gedmo/doctrine-extensions",
             "version": "v3.22.2",
             "source": {
@@ -1751,6 +1832,129 @@
             ],
             "time": "2026-11-16T10:43:05+00:00",
             "published-time": "2026-11-16T10:45:37+00:00"
+        },
+        {
+            "name": "omines/datatables-bundle",
+            "version": "0.10.9",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/omines/datatables-bundle.git",
+                "reference": "ae030d0b82e7c1372f8ca33bd8c8d9373f49617c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/omines/datatables-bundle/zipball/ae030d0b82e7c1372f8ca33bd8c8d9373f49617c",
+                "reference": "ae030d0b82e7c1372f8ca33bd8c8d9373f49617c",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3",
+                "symfony/event-dispatcher": "^6.4.25|^7.3|^8.0",
+                "symfony/framework-bundle": "^6.4.27|^7.3|^8.0",
+                "symfony/options-resolver": "^6.4.49|^7.3|^8.0",
+                "symfony/polyfill-mbstring": "^1.31.0",
+                "symfony/property-access": "^6.4.50|^7.3|^8.0",
+                "symfony/translation": "^6.4.26|^7.3|^8.0"
+            },
+            "conflict": {
+                "doctrine/orm": "^3.0 <3.3",
+                "openspout/openspout": "^5",
+                "phpoffice/phpspreadsheet": "<4.5",
+                "symfony/twig-bridge": "<6.4.19"
+            },
+            "require-dev": {
+                "doctrine/doctrine-bundle": "^2.18.1|^3.2.2",
+                "doctrine/orm": "^2.19.3|^3.6.7",
+                "doctrine/persistence": "^3.4.0|^4.1.1",
+                "ext-curl": "*",
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "ext-mongodb": "*",
+                "ext-pdo_sqlite": "*",
+                "ext-zip": "*",
+                "friendsofphp/php-cs-fixer": "^3.93.0",
+                "mongodb/mongodb": "^1.20.0|^2.1.2",
+                "openspout/openspout": "^4.33.0",
+                "phpoffice/phpspreadsheet": "^4.5.0|^5.12.0",
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.2.1",
+                "phpstan/phpstan-doctrine": "^2.0.23",
+                "phpstan/phpstan-phpunit": "^2.0.16",
+                "phpstan/phpstan-symfony": "^2.0.19",
+                "phpunit/phpunit": "^12.5.19|^13.4.8",
+                "ruflin/elastica": "^7.3.2",
+                "symfony/browser-kit": "^6.4.13|^7.3|^8.0.4",
+                "symfony/css-selector": "^6.4.13|^7.3|^8.0",
+                "symfony/doctrine-bridge": "^6.4.13|^7.3|^8.0.4",
+                "symfony/dom-crawler": "^6.4.13|^7.3|^8.0.4",
+                "symfony/intl": "^6.4.13|^7.3|^8.0.4",
+                "symfony/mime": "^6.4.13|^7.3|^8.0.4",
+                "symfony/phpunit-bridge": "^7.3|^8.0.3",
+                "symfony/twig-bundle": "^6.4.32|^7.3|^8.0.4",
+                "symfony/var-dumper": "^6.4.13|^7.3|^8.0.4",
+                "symfony/var-exporter": "^v6.4.26|^7.4|^8.0",
+                "symfony/yaml": "^6.4.13|^7.3|^8.0.1"
+            },
+            "suggest": {
+                "doctrine/doctrine-bundle": "For integrated access to Doctrine object managers",
+                "doctrine/orm": "For full automated integration with Doctrine entities",
+                "mongodb/mongodb": "For integration with MongoDB collections",
+                "openspout/openspout": "To use the OpenSpout Excel exporter",
+                "phpoffice/phpspreadsheet": "To export the data from DataTables to Excel",
+                "ruflin/elastica": "For integration with Elasticsearch indexes",
+                "symfony/twig-bundle": "To use default Twig based rendering and TwigColumn"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "0.10-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Omines\\DataTablesBundle\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robbert Beesems",
+                    "email": "robbert.beesems@omines.com",
+                    "homepage": "https://www.omines.nl/"
+                },
+                {
+                    "name": "Niels Keurentjes",
+                    "email": "niels.keurentjes@omines.com",
+                    "homepage": "https://www.omines.nl/"
+                }
+            ],
+            "description": "Symfony DataTables Bundle with native Doctrine ORM, Elastica and MongoDB support",
+            "keywords": [
+                "bundle",
+                "datatable",
+                "datatables",
+                "doctrine",
+                "elastica",
+                "jquery",
+                "mongodb",
+                "orm",
+                "symfony"
+            ],
+            "support": {
+                "issues": "https://github.com/omines/datatables-bundle/issues",
+                "source": "https://github.com/omines/datatables-bundle/tree/0.10.9"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/curry684",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-11-25T11:05:23+00:00",
+            "published-time": "2026-11-25T11:07:58+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -9759,6 +9963,50 @@
             },
             "time": "2026-11-15T13:41:13+00:00",
             "published-time": "2026-11-15T13:41:42+00:00"
+        },
+        {
+            "name": "willdurand/jsonp-callback-validator",
+            "version": "v2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/willdurand/JsonpCallbackValidator.git",
+                "reference": "738c36e91d4d7e0ff0cac145f77057e0fb88526e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/willdurand/JsonpCallbackValidator/zipball/738c36e91d4d7e0ff0cac145f77057e0fb88526e",
+                "reference": "738c36e91d4d7e0ff0cac145f77057e0fb88526e",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.1.0"
+            },
+            "require-dev": {
+                "symfony/phpunit-bridge": "^5.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-0": {
+                    "JsonpCallbackValidator": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "William Durand",
+                    "email": "will+git@drnd.me"
+                }
+            ],
+            "description": "JSONP callback validator.",
+            "support": {
+                "issues": "https://github.com/willdurand/JsonpCallbackValidator/issues",
+                "source": "https://github.com/willdurand/JsonpCallbackValidator/tree/v2.0.0"
+            },
+            "time": "2022-01-30T20:33:09+00:00",
+            "published-time": "2022-01-30T20:36:30+00:00"
         }
     ],
     "packages-dev": [
