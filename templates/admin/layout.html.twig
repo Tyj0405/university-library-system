@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div class="hstack min-vh-100">
+    <div class="d-flex flex-row min-vh-100">
         <twig:Admin:Sidebar>
             <ul class="nav nav-fill d-flex mb-auto overflow-auto" style="--bs-nav-link-justify: start">
                 <li class="nav-item">
@@ -37,7 +37,7 @@
             </ul>
         </twig:Admin:Sidebar>
 
-        <main class="col-10 p-3">
+        <main class="p-5 flex-fill">
             {% block content %}{% endblock %}
         </main>
     </div>

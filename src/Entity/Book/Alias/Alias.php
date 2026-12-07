@@ -30,7 +30,4 @@ class Alias
     #[ORM\ManyToOne(targetEntity: AliasSet::class, inversedBy: 'aliases')]
     #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public AliasSet $set;
-
-    #[ORM\Column]
-    public bool $isPrimary = false;
 }
