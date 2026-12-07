@@ -1,9 +1,12 @@
 {% props href %}
 
-{% if app.request.attributes.get('_route') == href %}
-<a class="nav-link current" aria-current="page" href="{{ href }}">
-{% else %}
-<a class="nav-link" href="{{ href }}">
-{% endif %}
+<a
+    {% if app.request.pathinfo == href %}
+        class="nav-link active" aria-current="page"
+    {% else %}
+        class="nav-link"
+    {% endif %}
+    href="{{ href }}"
+>
     {% block content %}{% endblock %}
 </a>

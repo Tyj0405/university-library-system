@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Application\Auth\Constraints;
+namespace App\Application\Login\Auth\Constraints;
 
 use Attribute;
 use Override;
