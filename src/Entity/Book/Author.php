@@ -7,9 +7,12 @@ namespace App\Entity\Book;
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Author\AuthorType;
 use App\Entity\Book\Author\Gender;
+use App\Entity\Book\Edition\EditionAuthor;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\Book\Series\SeriesAuthor;
+use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\FileSet;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -52,11 +55,19 @@ class Author
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
 
-    #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
-    public ?RelationshipSet $relationshipSet;
-
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
     public FileSet $imageSet;
+
+    /** @var Collection<int, EditionAuthor> */
+    #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $editions;
+
+    /** @var Collection<int, SeriesAuthor */
+    #[ORM\OneToMany(targetEntity: SeriesAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $series;
+
+    /** @var Collection<int, WorkAuthor> */
+    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $works;
 }

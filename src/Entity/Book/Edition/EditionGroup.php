@@ -8,7 +8,6 @@ use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Author\AuthorCreditSet;
 use App\Entity\Book\Edition;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Relationship\RelationshipSet;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -44,10 +43,6 @@ class EditionGroup
     #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
-
-    #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
-    public ?RelationshipSet $relationshipSet;
 
     #[ORM\OneToOne(targetEntity: AuthorCreditSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'author_credit_set_id', referencedColumnName: 'id', nullable: false)]

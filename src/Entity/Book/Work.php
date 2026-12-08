@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
+use App\Entity\Book\Edition\EditionWork;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\Book\Work\WorkType;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -47,7 +49,15 @@ class Work
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
 
-    #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
-    public ?RelationshipSet $relationshipSet;
+    #[ORM\ManyToOne(targetEntity: Series::class, inversedBy: 'works')]
+    #[ORM\JoinColumn(name: 'part_of_series_id', referencedColumnName: 'id', nullable: true)]
+    public ?Series $partOfSeries;
+
+    /** @var Collection<int, Edition> */
+    #[ORM\OneToMany(targetEntity: EditionWork::class, mappedBy: 'work', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $editions;
+
+    /** @var Collection<int, WorkAuthor> */
+    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'work', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $authors;
 }
