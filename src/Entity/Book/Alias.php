@@ -23,7 +23,7 @@ class Alias
     #[ORM\Column]
     public string $name;
 
-    #[ORM\ManyToMany(targetEntity: Language::class)]
+    #[ORM\ManyToOne(targetEntity: Language::class)]
     #[ORM\JoinColumn(name: 'language_id', referencedColumnName: 'id', nullable: true)]
     public ?Language $language;
 
