@@ -60,7 +60,7 @@ abstract class IdentifierType
     /**
      * @var Collection<int, IdentifierType>
      */
-    #[ORM\OneToMany(targetEntity: IdentifierType::class, mappedBy: 'parent')]
+    #[ORM\OneToMany(targetEntity: IdentifierType::class, mappedBy: 'parent', cascade: ['persist', 'remove'])]
     #[ORM\OrderBy(['left' => 'ASC'])]
     public Collection $children;
 }
