@@ -35,11 +35,11 @@ abstract class IdentifierType
     #[ORM\Column]
     public string $description;
 
-    #[ORM\Column]
-    public string $detectionRegex;
+    #[ORM\Column(nullable: true)]
+    public ?string $detectionRegex;
 
-    #[ORM\Column]
-    public string $validationRegex;
+    #[ORM\Column(nullable: true)]
+    public ?string $validationRegex;
 
     #[ORM\Column]
     public string $partialLink;

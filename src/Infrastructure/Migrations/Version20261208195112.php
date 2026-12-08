@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20261208191913 extends AbstractMigration
+final class Version20261208195112 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -44,7 +44,7 @@ final class Version20261208191913 extends AbstractMigration
         $this->addSql('CREATE TABLE gender (id INT AUTO_INCREMENT NOT NULL, label VARCHAR(255) NOT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE identifier (id INT AUTO_INCREMENT NOT NULL, value VARCHAR(255) NOT NULL, type_id INT DEFAULT NULL, set_id INT DEFAULT NULL, UNIQUE INDEX UNIQ_772E836AC54C8C931D775834 (type_id, value), INDEX IDX_772E836AC54C8C93 (type_id), INDEX IDX_772E836A10FB0D18 (set_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE identifier_set (id INT AUTO_INCREMENT NOT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
-        $this->addSql('CREATE TABLE identifier_type (id INT AUTO_INCREMENT NOT NULL, label VARCHAR(255) NOT NULL, description VARCHAR(255) NOT NULL, detection_regex VARCHAR(255) NOT NULL, validation_regex VARCHAR(255) NOT NULL, partial_link VARCHAR(255) NOT NULL, lft INT NOT NULL, rgt INT NOT NULL, parent_id INT DEFAULT NULL, entity_type VARCHAR(255) NOT NULL, INDEX IDX_AF38D5D0727ACA70 (parent_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
+        $this->addSql('CREATE TABLE identifier_type (id INT AUTO_INCREMENT NOT NULL, label VARCHAR(255) NOT NULL, description VARCHAR(255) NOT NULL, detection_regex VARCHAR(255) DEFAULT NULL, validation_regex VARCHAR(255) DEFAULT NULL, partial_link VARCHAR(255) NOT NULL, lft INT NOT NULL, rgt INT NOT NULL, parent_id INT DEFAULT NULL, entity_type VARCHAR(255) NOT NULL, INDEX IDX_AF38D5D0727ACA70 (parent_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE language (id INT AUTO_INCREMENT NOT NULL, label VARCHAR(255) NOT NULL, iso_code1 CHAR(2) DEFAULT NULL, iso_code2t CHAR(3) DEFAULT NULL, iso_code2b CHAR(3) DEFAULT NULL, iso_code3 CHAR(3) DEFAULT NULL, UNIQUE INDEX UNIQ_D4DB71B5EA750E8 (label), UNIQUE INDEX UNIQ_D4DB71B5F6D25E0 (iso_code1), UNIQUE INDEX UNIQ_D4DB71B5E428636 (iso_code2t), UNIQUE INDEX UNIQ_D4DB71B5FA963367 (iso_code2b), UNIQUE INDEX UNIQ_D4DB71B5E16344CC (iso_code3), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE publisher (id INT AUTO_INCREMENT NOT NULL, disambiguation VARCHAR(255) DEFAULT NULL, deleted_at DATETIME DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, type_id INT DEFAULT NULL, alias_set_id INT DEFAULT NULL, identifier_set_id INT DEFAULT NULL, image_set_id INT DEFAULT NULL, UNIQUE INDEX UNIQ_9CE8D546A27DFB3C (alias_set_id), UNIQUE INDEX UNIQ_9CE8D546D6339606 (identifier_set_id), INDEX IDX_9CE8D546C54C8C93 (type_id), INDEX IDX_9CE8D546BFE653D0 (image_set_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE publisher_type (id INT AUTO_INCREMENT NOT NULL, label VARCHAR(255) NOT NULL, description VARCHAR(255) NOT NULL, UNIQUE INDEX UNIQ_6DC7877EEA750E8 (label), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
