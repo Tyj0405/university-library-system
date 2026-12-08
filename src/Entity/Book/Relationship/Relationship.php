@@ -23,11 +23,11 @@ class Relationship
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id')]
     public RelationshipType $type;
 
-    #[ORM\ManyToOne(targetEntity: RelationshipSet::class, inversedBy: 'source_relationships')]
+    #[ORM\ManyToOne(targetEntity: RelationshipSet::class, inversedBy: 'sourceRelationships')]
     #[ORM\JoinColumn(name: 'source_set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public RelationshipSet $sourceSet;
 
-    #[ORM\ManyToOne(targetEntity: RelationshipSet::class, inversedBy: 'target_relationships')]
+    #[ORM\ManyToOne(targetEntity: RelationshipSet::class, inversedBy: 'targetRelationships')]
     #[ORM\JoinColumn(name: 'target_set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public RelationshipSet $targetSet;
 
