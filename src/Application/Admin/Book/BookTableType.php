@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Admin\Book;
 
-use App\Entity\Book\Book;
+use App\Entity\Book;
 use Doctrine\ORM\QueryBuilder;
 use Omines\DataTablesBundle\Adapter\Doctrine\ORM\SearchCriteriaProvider;
 use Omines\DataTablesBundle\Adapter\Doctrine\ORMAdapter;

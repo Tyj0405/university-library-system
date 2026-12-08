@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book;
+namespace App\Entity;
 
+use App\Entity\Book\BookCondition;
 use App\Entity\Book\Edition\Edition;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;

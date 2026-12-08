@@ -45,6 +45,6 @@ class Publisher
     public ?RelationshipSet $relationshipSet;
 
     /** @var Collection<int, Edition> */
-    #[ORM\ManyToMany(targetEntity: Edition::class, mappedBy: 'publishers')]
+    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'publisher')]
     public Collection $editions;
 }
