@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Admin\Book;
 
-use App\Entity\Book\Book;
+use App\Entity\Book;
 use Doctrine\ORM\QueryBuilder;
 use Omines\DataTablesBundle\Adapter\Doctrine\ORM\SearchCriteriaProvider;
 use Omines\DataTablesBundle\Adapter\Doctrine\ORMAdapter;
@@ -21,10 +21,10 @@ class BookTableType implements DataTableTypeInterface
     {
         $dataTable
             ->add('id', TextColumn::class, ['label' => 'ID'])
-            ->add('edition', TextColumn::class, ['label' => 'Edition', 'field' => 'book.edition.aliasSet.primary.name'])
-            ->add('condition', TextColumn::class, ['label' => 'Condition', 'field' => 'book.condition.label'])
-            ->add('shelfLocation', TextColumn::class, ['label' => 'Location'])
-            ->add('comment', TextColumn::class, ['label' => 'Comment'])
+            ->add('edition', TextColumn::class, ['label' => 'Edition', 'field' => 'a.name'])
+            ->add('condition', TextColumn::class, ['label' => 'Condition', 'field' => 'c.label', 'globalSearchable' => false])
+            ->add('shelfLocation', TextColumn::class, ['label' => 'Location', 'globalSearchable' => false])
+            ->add('comment', TextColumn::class, ['label' => 'Comment', 'globalSearchable' => false])
             ->add('updatedAt', DateTimeColumn::class, ['label' => 'Last updated at', 'format' => 'Y-m-d'])
             ->createAdapter(ORMAdapter::class, [
                 'entity' => Book::class,

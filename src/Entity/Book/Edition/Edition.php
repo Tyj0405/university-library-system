@@ -36,7 +36,7 @@ class Edition
     #[ORM\Column(nullable: true)]
     public ?DateTime $releaseDate;
 
-    #[ORM\ManyToOne(targetEntity: Publisher::class)]
+    #[ORM\ManyToOne(targetEntity: Publisher::class, inversedBy: 'editions')]
     #[ORM\JoinColumn(name: 'publisher_id', referencedColumnName: 'id', nullable: true)]
     public ?Publisher $publisher;
 
@@ -68,11 +68,4 @@ class Edition
     #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
     public ?RelationshipSet $relationshipSet;
-
-    /** @var Collection<int, Publisher> */
-    #[ORM\ManyToMany(targetEntity: Publisher::class, inversedBy: 'editions')]
-    #[ORM\JoinTable(name: "edition_publishers")]
-    #[ORM\JoinColumn(name: "edition_id", referencedColumnName: "id")]
-    #[ORM\InverseJoinColumn(name: "publisher_id", referencedColumnName: "id")]
-    public Collection $publishers;
 }

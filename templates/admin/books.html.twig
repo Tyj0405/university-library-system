@@ -10,7 +10,6 @@
     </div>
     <!--suppress ES6UnusedImports -->
     <script type="module">
-        // keeping this import fix a bug for some reason
         import { DataTable } from 'datatables.net';
         import '{{ asset('bundles/datatables/js/datatables.js') }}';
 
@@ -19,8 +18,9 @@
                 searching: true,
             }).then(function (dt) {
                 dt.on('click', 'tbody tr', function () {
-                    const id = dt.row(this).data()[0];
-                    window.location.href = path('app_admin_book', { id: id });
+                    const data = dt.row(this).data();
+                    if (data === undefined) return;
+                    window.location.href = path('app_admin_book', { id: data[0] });
                 })
             });
         })
