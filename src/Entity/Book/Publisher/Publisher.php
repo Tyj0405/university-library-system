@@ -8,6 +8,7 @@ use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Edition\Edition;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\FileSet;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -43,6 +44,10 @@ class Publisher
     #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
     public ?RelationshipSet $relationshipSet;
+
+    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
+    public FileSet $imageSet;
 
     /** @var Collection<int, Edition> */
     #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'publisher')]

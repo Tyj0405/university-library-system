@@ -8,6 +8,7 @@ use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Publisher\Publisher;
 use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\FileSet;
 use DateTime;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -68,4 +69,8 @@ class Edition
     #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
     public ?RelationshipSet $relationshipSet;
+
+    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
+    public ?FileSet $imageSet;
 }

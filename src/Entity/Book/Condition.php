@@ -7,7 +7,7 @@ namespace App\Entity\Book;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-class BookCondition
+class Condition
 {
     public function __construct(?int $id = null)
     {

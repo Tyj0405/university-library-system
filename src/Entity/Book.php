@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Book\BookCondition;
+use App\Entity\Book\Condition;
 use App\Entity\Book\Edition\Edition;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -29,16 +29,20 @@ class Book
     #[ORM\Column(nullable: true)]
     public ?string $comment;
 
+    #[ORM\Column(nullable: true)]
+    public ?string $shelfLocation;
+
     #[ORM\ManyToOne(targetEntity: Edition::class)]
     #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id')]
     public Edition $edition;
 
-    #[ORM\ManyToOne(targetEntity: BookCondition::class)]
+    #[ORM\ManyToOne(targetEntity: Condition::class)]
     #[ORM\JoinColumn(name: 'condition_id', referencedColumnName: 'id')]
-    public BookCondition $condition;
+    public Condition $condition;
 
-    #[ORM\Column(nullable: true)]
-    public ?string $shelfLocation;
+    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
+    public ?FileSet $imageSet;
 
     // TODO: join borrow id
 //    #[ORM\OneToOne(targetEntity: Borrow::class)]

@@ -7,6 +7,7 @@ namespace App\Entity\Book\Author;
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\FileSet;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -52,4 +53,8 @@ class Author
     #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
     public ?RelationshipSet $relationshipSet;
+
+    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
+    public FileSet $imageSet;
 }
