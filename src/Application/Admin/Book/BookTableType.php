@@ -12,10 +12,11 @@ use Omines\DataTablesBundle\Column\DateTimeColumn;
 use Omines\DataTablesBundle\Column\TextColumn;
 use Omines\DataTablesBundle\DataTable;
 use Omines\DataTablesBundle\DataTableTypeInterface;
+use Override;
 
 class BookTableType implements DataTableTypeInterface
 {
-
+    #[Override]
     public function configure(DataTable $dataTable, array $options): void
     {
         $dataTable
