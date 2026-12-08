@@ -35,18 +35,6 @@
             "src/Migrations/.gitignore"
         ]
     },
-    "friendsofsymfony/jsrouting-bundle": {
-        "version": "3.6",
-        "recipe": {
-            "repo": "github.com/symfony/recipes-contrib",
-            "branch": "main",
-            "version": "3.0",
-            "ref": "03986bbad9dcc3e367036a6b4f48ec469a4b1bf4"
-        },
-        "files": [
-            "config/routes/fos_js_routing.yaml"
-        ]
-    },
     "omines/datatables-bundle": {
         "version": "0.10",
         "recipe": {
@@ -369,6 +357,20 @@
         },
         "files": [
             "config/routes/ux_live_component.yaml"
+        ]
+    },
+    "symfony/ux-router": {
+        "version": "3.8",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.7",
+            "ref": "b03a5915775fa7baeaa12de244481fe5bf6218ac"
+        },
+        "files": [
+            "assets/router.js",
+            "config/packages/ux_router.yaml",
+            "var/routes/index.js"
         ]
     },
     "symfony/ux-turbo": {
