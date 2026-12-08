@@ -63,7 +63,7 @@ class Author
     #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $editions;
 
-    /** @var Collection<int, SeriesAuthor */
+    /** @var Collection<int, SeriesAuthor> */
     #[ORM\OneToMany(targetEntity: SeriesAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $series;
 
