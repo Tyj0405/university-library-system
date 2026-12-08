@@ -22,6 +22,6 @@ class EditionGroupType
     #[ORM\Column(unique: true)]
     public string $label;
 
-    #[ORM\Column]
+    #[ORM\Column(length: 1024)]
     public string $description;
 }
