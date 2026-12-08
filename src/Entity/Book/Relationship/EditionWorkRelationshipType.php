@@ -7,6 +7,6 @@ namespace App\Entity\Book\Relationship;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-class WorkEditionRelationshipType extends RelationshipType
+class EditionWorkRelationshipType extends RelationshipType
 {
 }

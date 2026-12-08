@@ -16,7 +16,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
 #[ORM\DiscriminatorMap([
     'work_author' => WorkAuthorRelationshipType::class,
     'work_series' => WorkSeriesRelationshipType::class,
-    'work_edition' => WorkEditionRelationshipType::class,
+    'edition_work' => EditionWorkRelationshipType::class,
     'series_author' => SeriesAuthorRelationshipType::class
 ])]
 abstract class RelationshipType
