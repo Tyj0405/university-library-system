@@ -8,6 +8,7 @@ use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Author\AuthorCreditSet;
 use App\Entity\Book\Edition\Dimensions;
 use App\Entity\Book\Edition\EditionFormat;
+use App\Entity\Book\Edition\EditionGroup;
 use App\Entity\Book\Edition\EditionStatus;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Relationship\RelationshipSet;
@@ -59,6 +60,10 @@ class Edition
     #[ORM\ManyToOne(targetEntity: EditionStatus::class)]
     #[ORM\JoinColumn(name: 'status_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionStatus $status;
+
+    #[ORM\ManyToOne(targetEntity: EditionGroup::class, inversedBy: 'editions')]
+    #[ORM\JoinColumn(name: 'group_id', referencedColumnName: 'id', nullable: false)]
+    public EditionGroup $group;
 
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
