@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Series;
+namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;

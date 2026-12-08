@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Publisher;
+namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
-use App\Entity\Book\Edition\Edition;
+use App\Entity\Book\Author\AuthorType;
+use App\Entity\Book\Author\Gender;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Relationship\RelationshipSet;
 use App\Entity\FileSet;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity]
-class Publisher
+class Author
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
@@ -30,8 +30,19 @@ class Publisher
     #[ORM\Column]
     public readonly ?int $id;
 
+    #[ORM\Column]
+    public ?string $description;
+
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
+
+    #[ORM\ManyToOne(targetEntity: AuthorType::class)]
+    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
+    public ?AuthorType $type;
+
+    #[ORM\ManyToOne(targetEntity: Gender::class)]
+    #[ORM\JoinColumn(name: 'gender', referencedColumnName: 'id', nullable: true)]
+    public ?Gender $gender;
 
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
@@ -48,8 +59,4 @@ class Publisher
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
     public FileSet $imageSet;
-
-    /** @var Collection<int, Edition> */
-    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'publisher')]
-    public Collection $editions;
 }

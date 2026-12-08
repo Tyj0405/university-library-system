@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Relationship;
+namespace App\Entity\Book;
 
+use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\Book\Relationship\RelationshipType;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]

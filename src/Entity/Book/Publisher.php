@@ -2,21 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Edition;
+namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Publisher\Publisher;
 use App\Entity\Book\Relationship\RelationshipSet;
 use App\Entity\FileSet;
-use DateTime;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity]
-class Edition
+class Publisher
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
@@ -34,30 +32,6 @@ class Edition
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
 
-    #[ORM\Column(nullable: true)]
-    public ?DateTime $releaseDate;
-
-    #[ORM\ManyToOne(targetEntity: Publisher::class, inversedBy: 'editions')]
-    #[ORM\JoinColumn(name: 'publisher_id', referencedColumnName: 'id', nullable: true)]
-    public ?Publisher $publisher;
-
-    #[ORM\Embedded(class: Dimensions::class)]
-    public ?Dimensions $dimensions;
-
-    #[ORM\Column(nullable: true)]
-    public ?int $weight;  // in grams
-
-    #[ORM\Column(nullable: true)]
-    public ?int $pages;
-
-    #[ORM\ManyToOne(targetEntity: Edition::class)]
-    #[ORM\JoinColumn(name: 'format_id', referencedColumnName: 'id', nullable: true)]
-    public ?EditionFormat $format;
-
-    #[ORM\ManyToOne(targetEntity: EditionStatus::class)]
-    #[ORM\JoinColumn(name: 'status_id', referencedColumnName: 'id', nullable: true)]
-    public ?EditionStatus $status;
-
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
     public AliasSet $aliasSet;
@@ -72,5 +46,9 @@ class Edition
 
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
-    public ?FileSet $imageSet;
+    public FileSet $imageSet;
+
+    /** @var Collection<int, Edition> */
+    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'publisher')]
+    public Collection $editions;
 }

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Book\Condition;
-use App\Entity\Book\Edition\Edition;
+use App\Entity\Book\BookCondition;
+use App\Entity\Book\Edition;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -36,9 +36,9 @@ class Book
     #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id')]
     public Edition $edition;
 
-    #[ORM\ManyToOne(targetEntity: Condition::class)]
+    #[ORM\ManyToOne(targetEntity: BookCondition::class)]
     #[ORM\JoinColumn(name: 'condition_id', referencedColumnName: 'id')]
-    public Condition $condition;
+    public BookCondition $condition;
 
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]

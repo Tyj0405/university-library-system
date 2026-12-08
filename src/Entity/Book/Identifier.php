@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Identifier;
+namespace App\Entity\Book;
 
+use App\Entity\Book\Identifier\IdentifierSet;
+use App\Entity\Book\Identifier\IdentifierType;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]

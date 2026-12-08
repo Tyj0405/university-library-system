@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Work;
+namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Language;
 use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\Book\Work\WorkType;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;

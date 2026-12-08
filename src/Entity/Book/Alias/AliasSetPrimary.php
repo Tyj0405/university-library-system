@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity\Book\Alias;
 
+use App\Entity\Book\Alias;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]

@@ -2,18 +2,22 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Author;
+namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
+use App\Entity\Book\Edition\Dimensions;
+use App\Entity\Book\Edition\EditionFormat;
+use App\Entity\Book\Edition\EditionStatus;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Relationship\RelationshipSet;
 use App\Entity\FileSet;
+use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity]
-class Author
+class Edition
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
@@ -28,19 +32,32 @@ class Author
     #[ORM\Column]
     public readonly ?int $id;
 
-    #[ORM\Column]
-    public ?string $description;
-
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
 
-    #[ORM\ManyToOne(targetEntity: AuthorType::class)]
-    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
-    public ?AuthorType $type;
+    #[ORM\Column(nullable: true)]
+    public ?DateTime $releaseDate;
 
-    #[ORM\ManyToOne(targetEntity: Gender::class)]
-    #[ORM\JoinColumn(name: 'gender', referencedColumnName: 'id', nullable: true)]
-    public ?Gender $gender;
+    #[ORM\ManyToOne(targetEntity: Publisher::class, inversedBy: 'editions')]
+    #[ORM\JoinColumn(name: 'publisher_id', referencedColumnName: 'id', nullable: true)]
+    public ?Publisher $publisher;
+
+    #[ORM\Embedded(class: Dimensions::class)]
+    public ?Dimensions $dimensions;
+
+    #[ORM\Column(nullable: true)]
+    public ?int $weight;  // in grams
+
+    #[ORM\Column(nullable: true)]
+    public ?int $pages;
+
+    #[ORM\ManyToOne(targetEntity: Edition::class)]
+    #[ORM\JoinColumn(name: 'format_id', referencedColumnName: 'id', nullable: true)]
+    public ?EditionFormat $format;
+
+    #[ORM\ManyToOne(targetEntity: EditionStatus::class)]
+    #[ORM\JoinColumn(name: 'status_id', referencedColumnName: 'id', nullable: true)]
+    public ?EditionStatus $status;
 
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
@@ -56,5 +73,5 @@ class Author
 
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
-    public FileSet $imageSet;
+    public ?FileSet $imageSet;
 }
