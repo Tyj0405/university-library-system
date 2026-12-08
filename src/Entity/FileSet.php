@@ -18,7 +18,7 @@ class FileSet
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
     /** @var Collection<int, File> */
     #[ORM\OneToMany(targetEntity: File::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]

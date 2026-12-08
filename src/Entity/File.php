@@ -26,7 +26,7 @@ class File
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
     #[ORM\Column]
     public string $filename;

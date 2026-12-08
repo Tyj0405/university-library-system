@@ -20,7 +20,7 @@ class Identifier
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
     #[ORM\ManyToOne(targetEntity: IdentifierType::class)]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id')]
