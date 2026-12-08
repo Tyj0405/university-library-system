@@ -19,7 +19,7 @@ class IdentifierSet
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
     /** @var Collection<int, Identifier> */
     #[ORM\OneToMany(targetEntity: Identifier::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]

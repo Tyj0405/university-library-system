@@ -9,7 +9,6 @@ use App\Entity\Book\Author\AuthorType;
 use App\Entity\Book\Author\Gender;
 use App\Entity\Book\Edition\EditionAuthor;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Series\SeriesAuthor;
 use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\FileSet;
 use Doctrine\Common\Collections\Collection;
@@ -31,9 +30,9 @@ class Author
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
-    #[ORM\Column]
+    #[ORM\Column(length: 1024)]
     public ?string $description;
 
     #[ORM\Column(nullable: true)]
@@ -62,10 +61,6 @@ class Author
     /** @var Collection<int, EditionAuthor> */
     #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $editions;
-
-    /** @var Collection<int, SeriesAuthor> */
-    #[ORM\OneToMany(targetEntity: SeriesAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    public Collection $series;
 
     /** @var Collection<int, WorkAuthor> */
     #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]

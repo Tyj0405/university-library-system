@@ -6,7 +6,6 @@ namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Series\SeriesAuthor;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -26,7 +25,7 @@ class Series
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
@@ -39,8 +38,4 @@ class Series
     /** @var Collection<int, Work> */
     #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'partOfSeries')]
     public Collection $works;
-
-    /** @var Collection<int, SeriesAuthor> */
-    #[ORM\OneToMany(targetEntity: SeriesAuthor::class, mappedBy: 'series', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    public Collection $authors;
 }

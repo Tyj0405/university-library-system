@@ -34,7 +34,7 @@ class Edition
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;

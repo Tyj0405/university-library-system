@@ -19,7 +19,7 @@ class AliasSet
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
     #[ORM\OneToOne(targetEntity: Alias::class, mappedBy: 'set')]
     public AliasSetPrimary $primary;

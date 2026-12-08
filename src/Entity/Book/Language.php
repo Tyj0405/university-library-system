@@ -17,9 +17,9 @@ class Language
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
-    #[ORM\Column(unique: true)]
+    #[ORM\Column(unique: true, options: ['collation' => 'utf8mb4_bin'])]
     public string $label;
 
     // https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes

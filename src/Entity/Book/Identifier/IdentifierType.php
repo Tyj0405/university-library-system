@@ -27,40 +27,40 @@ abstract class IdentifierType
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public ?int $id;
 
-    #[ORM\Column]
+    #[ORM\Column(unique: true)]
     public string $label;
 
-    #[ORM\Column]
+    #[ORM\Column(length: 1024)]
     public string $description;
 
-    #[ORM\Column]
-    public string $detectionRegex;
+    #[ORM\Column(nullable: true)]
+    public ?string $detectionRegex;
 
-    #[ORM\Column]
-    public string $validationRegex;
+    #[ORM\Column(nullable: true)]
+    public ?string $validationRegex;
 
     #[ORM\Column]
     public string $partialLink;
 
     #[Gedmo\TreeLeft]
-    #[ORM\Column(name: 'left', type: Types::INTEGER)]
-    public int $left;
+    #[ORM\Column(name: 'lft', type: Types::INTEGER)]
+    public int $lft;
 
     #[Gedmo\TreeRight]
-    #[ORM\Column(name: 'right', type: Types::INTEGER)]
-    public int $right;
+    #[ORM\Column(name: 'rgt', type: Types::INTEGER)]
+    public int $rgt;
 
     #[Gedmo\TreeParent]
     #[ORM\ManyToOne(targetEntity: IdentifierType::class, inversedBy: 'children')]
-    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
-    public ?int $parent;
+    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
+    public ?IdentifierType $parent;
 
     /**
      * @var Collection<int, IdentifierType>
      */
-    #[ORM\OneToMany(targetEntity: IdentifierType::class, mappedBy: 'parent')]
+    #[ORM\OneToMany(targetEntity: IdentifierType::class, mappedBy: 'parent', cascade: ['persist', 'remove'])]
     #[ORM\OrderBy(['left' => 'ASC'])]
     public Collection $children;
 }
