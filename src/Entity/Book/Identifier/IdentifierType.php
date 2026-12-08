@@ -54,8 +54,8 @@ abstract class IdentifierType
 
     #[Gedmo\TreeParent]
     #[ORM\ManyToOne(targetEntity: IdentifierType::class, inversedBy: 'children')]
-    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
-    public ?int $parent;
+    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
+    public ?IdentifierType $parent;
 
     /**
      * @var Collection<int, IdentifierType>

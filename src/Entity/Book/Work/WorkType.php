@@ -39,8 +39,8 @@ class WorkType
 
     #[Gedmo\TreeParent]
     #[ORM\ManyToOne(targetEntity: WorkType::class, inversedBy: 'children')]
-    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
-    public ?int $parent;
+    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
+    public ?WorkType $parent;
 
     /**
      * @var Collection<int, WorkType>
