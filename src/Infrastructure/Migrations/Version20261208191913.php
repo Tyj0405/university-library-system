@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20261208184802 extends AbstractMigration
+final class Version20261208191913 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -50,8 +50,6 @@ final class Version20261208184802 extends AbstractMigration
         $this->addSql('CREATE TABLE publisher_type (id INT AUTO_INCREMENT NOT NULL, label VARCHAR(255) NOT NULL, description VARCHAR(255) NOT NULL, UNIQUE INDEX UNIQ_6DC7877EEA750E8 (label), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE reset_password_request (id INT AUTO_INCREMENT NOT NULL, selector VARCHAR(20) NOT NULL, hashed_token VARCHAR(100) NOT NULL, requested_at DATETIME NOT NULL, expires_at DATETIME NOT NULL, user_id INT NOT NULL, INDEX IDX_7CE748AA76ED395 (user_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE series (id INT AUTO_INCREMENT NOT NULL, deleted_at DATETIME DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, alias_set_id INT DEFAULT NULL, identifier_set_id INT DEFAULT NULL, UNIQUE INDEX UNIQ_3A10012DA27DFB3C (alias_set_id), UNIQUE INDEX UNIQ_3A10012DD6339606 (identifier_set_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
-        $this->addSql('CREATE TABLE series_author (sort_order INT NOT NULL, name VARCHAR(255) NOT NULL, series_id INT NOT NULL, author_id INT NOT NULL, type_id INT NOT NULL, INDEX IDX_DEDC3BF55278319C (series_id), INDEX IDX_DEDC3BF5F675F31B (author_id), INDEX IDX_DEDC3BF5C54C8C93 (type_id), PRIMARY KEY (series_id, author_id, sort_order)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
-        $this->addSql('CREATE TABLE series_author_type (id INT AUTO_INCREMENT NOT NULL, label VARCHAR(255) NOT NULL, description VARCHAR(255) NOT NULL, link_phrase VARCHAR(255) NOT NULL, reverse_link_phrase VARCHAR(255) NOT NULL, UNIQUE INDEX UNIQ_ED2DA37AEA750E8 (label), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE user (id INT AUTO_INCREMENT NOT NULL, username VARCHAR(255) NOT NULL, email VARCHAR(254) NOT NULL, email_verified TINYINT NOT NULL, password VARCHAR(255) NOT NULL, roles JSON NOT NULL, totp_secret VARCHAR(255) DEFAULT NULL, auth_code VARCHAR(255) DEFAULT NULL, deleted_at DATETIME DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, UNIQUE INDEX UNIQ_8D93D649F85E0677 (username), UNIQUE INDEX UNIQ_8D93D649E7927C74 (email), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE work (id INT AUTO_INCREMENT NOT NULL, disambiguation VARCHAR(255) DEFAULT NULL, deleted_at DATETIME DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, type_id INT DEFAULT NULL, language_id INT DEFAULT NULL, alias_set_id INT DEFAULT NULL, identifier_set_id INT DEFAULT NULL, part_of_series_id INT DEFAULT NULL, UNIQUE INDEX UNIQ_534E6880A27DFB3C (alias_set_id), UNIQUE INDEX UNIQ_534E6880D6339606 (identifier_set_id), INDEX IDX_534E6880C54C8C93 (type_id), INDEX IDX_534E688082F1BAF4 (language_id), INDEX IDX_534E68805758C10A (part_of_series_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE work_author (sort_order INT NOT NULL, name VARCHAR(255) NOT NULL, work_id INT NOT NULL, author_id INT NOT NULL, type_id INT NOT NULL, INDEX IDX_16561EEABB3453DB (work_id), INDEX IDX_16561EEAF675F31B (author_id), INDEX IDX_16561EEAC54C8C93 (type_id), PRIMARY KEY (work_id, author_id, sort_order)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
@@ -100,9 +98,6 @@ final class Version20261208184802 extends AbstractMigration
         $this->addSql('ALTER TABLE reset_password_request ADD CONSTRAINT FK_7CE748AA76ED395 FOREIGN KEY (user_id) REFERENCES user (id)');
         $this->addSql('ALTER TABLE series ADD CONSTRAINT FK_3A10012DA27DFB3C FOREIGN KEY (alias_set_id) REFERENCES alias_set (id)');
         $this->addSql('ALTER TABLE series ADD CONSTRAINT FK_3A10012DD6339606 FOREIGN KEY (identifier_set_id) REFERENCES identifier_set (id)');
-        $this->addSql('ALTER TABLE series_author ADD CONSTRAINT FK_DEDC3BF55278319C FOREIGN KEY (series_id) REFERENCES series (id) ON DELETE CASCADE');
-        $this->addSql('ALTER TABLE series_author ADD CONSTRAINT FK_DEDC3BF5F675F31B FOREIGN KEY (author_id) REFERENCES author (id) ON DELETE CASCADE');
-        $this->addSql('ALTER TABLE series_author ADD CONSTRAINT FK_DEDC3BF5C54C8C93 FOREIGN KEY (type_id) REFERENCES series_author_type (id)');
         $this->addSql('ALTER TABLE work ADD CONSTRAINT FK_534E6880C54C8C93 FOREIGN KEY (type_id) REFERENCES work_type (id)');
         $this->addSql('ALTER TABLE work ADD CONSTRAINT FK_534E688082F1BAF4 FOREIGN KEY (language_id) REFERENCES language (id)');
         $this->addSql('ALTER TABLE work ADD CONSTRAINT FK_534E6880A27DFB3C FOREIGN KEY (alias_set_id) REFERENCES alias_set (id)');
@@ -159,9 +154,6 @@ final class Version20261208184802 extends AbstractMigration
         $this->addSql('ALTER TABLE reset_password_request DROP FOREIGN KEY FK_7CE748AA76ED395');
         $this->addSql('ALTER TABLE series DROP FOREIGN KEY FK_3A10012DA27DFB3C');
         $this->addSql('ALTER TABLE series DROP FOREIGN KEY FK_3A10012DD6339606');
-        $this->addSql('ALTER TABLE series_author DROP FOREIGN KEY FK_DEDC3BF55278319C');
-        $this->addSql('ALTER TABLE series_author DROP FOREIGN KEY FK_DEDC3BF5F675F31B');
-        $this->addSql('ALTER TABLE series_author DROP FOREIGN KEY FK_DEDC3BF5C54C8C93');
         $this->addSql('ALTER TABLE work DROP FOREIGN KEY FK_534E6880C54C8C93');
         $this->addSql('ALTER TABLE work DROP FOREIGN KEY FK_534E688082F1BAF4');
         $this->addSql('ALTER TABLE work DROP FOREIGN KEY FK_534E6880A27DFB3C');
@@ -201,8 +193,6 @@ final class Version20261208184802 extends AbstractMigration
         $this->addSql('DROP TABLE publisher_type');
         $this->addSql('DROP TABLE reset_password_request');
         $this->addSql('DROP TABLE series');
-        $this->addSql('DROP TABLE series_author');
-        $this->addSql('DROP TABLE series_author_type');
         $this->addSql('DROP TABLE user');
         $this->addSql('DROP TABLE work');
         $this->addSql('DROP TABLE work_author');
