@@ -20,7 +20,7 @@ class AliasSet
     #[ORM\Column]
     public readonly ?int $id;
 
-    #[ORM\OneToOne(targetEntity: AliasSet::class)]
+    #[ORM\OneToOne(targetEntity: Alias::class)]
     #[ORM\JoinColumn(name: 'primary_id', referencedColumnName: 'id')]
     public Alias $primary;
 

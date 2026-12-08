@@ -21,10 +21,10 @@ class BookTableType implements DataTableTypeInterface
     {
         $dataTable
             ->add('id', TextColumn::class, ['label' => 'ID'])
-            ->add('edition', TextColumn::class, ['label' => 'Edition', 'field' => 'book.edition.aliasSet.primary.name'])
-            ->add('condition', TextColumn::class, ['label' => 'Condition', 'field' => 'book.condition.label'])
-            ->add('shelfLocation', TextColumn::class, ['label' => 'Location'])
-            ->add('comment', TextColumn::class, ['label' => 'Comment'])
+            ->add('edition', TextColumn::class, ['label' => 'Edition', 'field' => 'a.name'])
+            ->add('condition', TextColumn::class, ['label' => 'Condition', 'field' => 'c.label', 'globalSearchable' => false])
+            ->add('shelfLocation', TextColumn::class, ['label' => 'Location', 'globalSearchable' => false])
+            ->add('comment', TextColumn::class, ['label' => 'Comment', 'globalSearchable' => false])
             ->add('updatedAt', DateTimeColumn::class, ['label' => 'Last updated at', 'format' => 'Y-m-d'])
             ->createAdapter(ORMAdapter::class, [
                 'entity' => Book::class,
