@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
+use App\Entity\Book\Author\AuthorCreditSet;
 use App\Entity\Book\Edition\Dimensions;
 use App\Entity\Book\Edition\EditionFormat;
 use App\Entity\Book\Edition\EditionStatus;
@@ -60,7 +61,7 @@ class Edition
     public ?EditionStatus $status;
 
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
     public AliasSet $aliasSet;
 
     #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]
@@ -70,6 +71,10 @@ class Edition
     #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
     public ?RelationshipSet $relationshipSet;
+
+    #[ORM\OneToOne(targetEntity: AuthorCreditSet::class, orphanRemoval: true)]
+    #[ORM\JoinColumn(name: 'author_credit_set_id', referencedColumnName: 'id', nullable: false)]
+    public AuthorCreditSet $authorCreditSet;
 
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
