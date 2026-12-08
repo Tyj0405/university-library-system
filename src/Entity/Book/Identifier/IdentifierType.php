@@ -45,12 +45,12 @@ abstract class IdentifierType
     public string $partialLink;
 
     #[Gedmo\TreeLeft]
-    #[ORM\Column(name: 'left', type: Types::INTEGER)]
-    public int $left;
+    #[ORM\Column(name: 'lft', type: Types::INTEGER)]
+    public int $lft;
 
     #[Gedmo\TreeRight]
-    #[ORM\Column(name: 'right', type: Types::INTEGER)]
-    public int $right;
+    #[ORM\Column(name: 'rgt', type: Types::INTEGER)]
+    public int $rgt;
 
     #[Gedmo\TreeParent]
     #[ORM\ManyToOne(targetEntity: IdentifierType::class, inversedBy: 'children')]
