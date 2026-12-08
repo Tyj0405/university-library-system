@@ -2,19 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Publisher;
+namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
-use App\Entity\Book\Edition\Edition;
+use App\Entity\Book\Edition\EditionWork;
 use App\Entity\Book\Identifier\IdentifierSet;
-use App\Entity\Book\Relationship\RelationshipSet;
+use App\Entity\Book\Work\WorkAuthor;
+use App\Entity\Book\Work\WorkType;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity]
-class Publisher
+class Work
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
@@ -32,6 +33,14 @@ class Publisher
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
 
+    #[ORM\ManyToOne(targetEntity: WorkType::class)]
+    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
+    public ?WorkType $type;
+
+    #[ORM\ManyToOne(targetEntity: Language::class)]
+    #[ORM\JoinColumn(name: 'language_id', referencedColumnName: 'id', nullable: true)]
+    public ?Language $language;
+
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
     public AliasSet $aliasSet;
@@ -40,11 +49,15 @@ class Publisher
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
 
-    #[ORM\OneToOne(targetEntity: RelationshipSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'relationship_set_id', referencedColumnName: 'id', nullable: true)]
-    public ?RelationshipSet $relationshipSet;
+    #[ORM\ManyToOne(targetEntity: Series::class, inversedBy: 'works')]
+    #[ORM\JoinColumn(name: 'part_of_series_id', referencedColumnName: 'id', nullable: true)]
+    public ?Series $partOfSeries;
 
     /** @var Collection<int, Edition> */
-    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'publisher')]
+    #[ORM\OneToMany(targetEntity: EditionWork::class, mappedBy: 'work', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $editions;
+
+    /** @var Collection<int, WorkAuthor> */
+    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'work', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $authors;
 }

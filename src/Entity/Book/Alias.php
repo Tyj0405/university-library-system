@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Alias;
+namespace App\Entity\Book;
 
-use App\Entity\Book\Language;
+use App\Entity\Book\Alias\AliasSet;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -23,7 +23,7 @@ class Alias
     #[ORM\Column]
     public string $name;
 
-    #[ORM\ManyToMany(targetEntity: Language::class)]
+    #[ORM\ManyToOne(targetEntity: Language::class)]
     #[ORM\JoinColumn(name: 'language_id', referencedColumnName: 'id', nullable: true)]
     public ?Language $language;
 

@@ -19,6 +19,19 @@ class Language
     #[ORM\Column]
     public readonly ?int $id;
 
-    #[ORM\Column]
+    #[ORM\Column(unique: true)]
     public string $label;
+
+    // https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes
+    #[ORM\Column(length: 2, unique: true, nullable: true, options: ['fixed' => true])]
+    public ?string $isoCode1;
+
+    #[ORM\Column(length: 3, unique: true, nullable: true, options: ['fixed' => true])]
+    public ?string $isoCode2t;
+
+    #[ORM\Column(length: 3, unique: true, nullable: true, options: ['fixed' => true])]
+    public ?string $isoCode2b;
+
+    #[ORM\Column(length: 3, unique: true, nullable: true, options: ['fixed' => true])]
+    public ?string $isoCode3;
 }

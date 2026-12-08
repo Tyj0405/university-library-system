@@ -19,6 +19,9 @@ class EditionStatus
     #[ORM\Column]
     public readonly ?int $id;
 
-    #[ORM\Column]
+    #[ORM\Column(unique: true)]
     public string $label;
+
+    #[ORM\Column]
+    public string $description;
 }

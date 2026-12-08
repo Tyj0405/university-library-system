@@ -43,7 +43,7 @@ class File
     #[Gedmo\UploadableFileSize]
     public string $bytes;
 
-    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\ManyToOne(targetEntity: FileSet::class, inversedBy: 'files')]
     #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public FileSet $set;
 }
