@@ -19,6 +19,6 @@ class Language
     #[ORM\Column]
     public readonly ?int $id;
 
-    #[ORM\Column]
+    #[ORM\Column(unique: true)]
     public string $label;
 }
