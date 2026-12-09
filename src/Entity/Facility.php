@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
+
+#[ORM\Entity]
+class Facility
+{
+    use SoftDeleteableEntity;
+    use TimestampableEntity;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    public readonly ?int $id;
+
+    #[ORM\Column]
+    public string $name;
+
+    #[ORM\Column]
+    public int $capacity;
+
+    #[ORM\Column]
+    public string $status;
+
+    #[ORM\Column(nullable: true)]
+    public string $description;
+
+
+    /** @var Collection<int, Booking> */
+    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'user', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $bookings;
+
+    #[ORM\ManyToOne(targetEntity: FacilityType::class, inversedBy: 'facilities')]
+    #[ORM\JoinColumn(name: 'facility_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    public FacilityType $facilityType;
+
+
+
+}
