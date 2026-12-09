@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -24,6 +25,13 @@ class Booking
     #[ORM\GeneratedValue]
     #[ORM\Column]
     public ?int $id;
+
+    #[ORM\Column]
+    public DateTimeImmutable $startAt;
+
+    #[ORM\Column]
+    public DateTimeImmutable $endAt;
+
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'bookings')]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false)]
