@@ -19,7 +19,7 @@ class FacilityType
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public int $id;
+    public ?int $id;
 
     #[ORM\Column]
     public string $name;
