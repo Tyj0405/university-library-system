@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity\Book\Identifier;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -19,11 +20,6 @@ use Gedmo\Mapping\Annotation as Gedmo;
 ])]
 abstract class IdentifierType
 {
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -63,4 +59,10 @@ abstract class IdentifierType
     #[ORM\OneToMany(targetEntity: IdentifierType::class, mappedBy: 'parent', cascade: ['persist', 'remove'])]
     #[ORM\OrderBy(['lft' => 'ASC'])]
     public Collection $children;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->children = new ArrayCollection();
+    }
 }

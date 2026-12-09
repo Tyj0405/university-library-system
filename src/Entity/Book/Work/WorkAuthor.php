@@ -21,7 +21,7 @@ class WorkAuthor
     #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public Author $author;
 
-    #[ORM\ManyToOne(targetEntity: WorkAuthorType::class)]
+    #[ORM\ManyToOne(targetEntity: WorkAuthorType::class, inversedBy: 'relationships')]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: false)]
     public WorkAuthorType $type;
 

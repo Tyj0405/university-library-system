@@ -10,11 +10,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class Alias
 {
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -23,11 +18,16 @@ class Alias
     #[ORM\Column]
     public string $name;
 
-    #[ORM\ManyToOne(targetEntity: Language::class)]
+    #[ORM\ManyToOne(targetEntity: Language::class, inversedBy: 'aliases')]
     #[ORM\JoinColumn(name: 'language_id', referencedColumnName: 'id', nullable: true)]
     public ?Language $language;
 
     #[ORM\ManyToOne(targetEntity: AliasSet::class, inversedBy: 'aliases')]
     #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public AliasSet $set;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
 }

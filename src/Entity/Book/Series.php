@@ -6,6 +6,7 @@ namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -16,11 +17,6 @@ class Series
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
-
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -38,4 +34,10 @@ class Series
     /** @var Collection<int, Work> */
     #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'partOfSeries')]
     public Collection $works;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->works = new ArrayCollection();
+    }
 }

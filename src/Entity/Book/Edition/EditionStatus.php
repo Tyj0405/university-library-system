@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace App\Entity\Book\Edition;
 
+use App\Entity\Book\Edition;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 class EditionStatus
 {
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -24,4 +22,14 @@ class EditionStatus
 
     #[ORM\Column(length: 1024)]
     public string $description;
+
+    /** @var Collection<int, Edition> */
+    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'status', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    public Collection $editions;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->editions = new ArrayCollection();
+    }
 }

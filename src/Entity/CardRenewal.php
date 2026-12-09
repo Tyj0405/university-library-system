@@ -24,4 +24,9 @@ class CardRenewal
 
     #[ORM\Column]
     public DateTimeImmutable $expiresAt;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
 }

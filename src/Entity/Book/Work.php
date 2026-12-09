@@ -9,6 +9,7 @@ use App\Entity\Book\Edition\EditionWork;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\Book\Work\WorkType;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -20,11 +21,6 @@ class Work
     use SoftDeleteableEntity;
     use TimestampableEntity;
 
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -33,11 +29,11 @@ class Work
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
 
-    #[ORM\ManyToOne(targetEntity: WorkType::class)]
+    #[ORM\ManyToOne(targetEntity: WorkType::class, inversedBy: 'works')]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
     public ?WorkType $type;
 
-    #[ORM\ManyToOne(targetEntity: Language::class)]
+    #[ORM\ManyToOne(targetEntity: Language::class, inversedBy: 'works')]
     #[ORM\JoinColumn(name: 'language_id', referencedColumnName: 'id', nullable: true)]
     public ?Language $language;
 
@@ -60,4 +56,12 @@ class Work
     /** @var Collection<int, WorkAuthor> */
     #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'work', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $authors;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->editions = new ArrayCollection();
+        $this->authors = new ArrayCollection();
+    }
+
 }

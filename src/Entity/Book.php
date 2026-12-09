@@ -16,11 +16,6 @@ class Book
     use SoftDeleteableEntity;
     use TimestampableEntity;
 
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -32,15 +27,15 @@ class Book
     #[ORM\Column(nullable: true)]
     public ?string $shelfLocation;
 
-    #[ORM\ManyToOne(targetEntity: Edition::class)]
+    #[ORM\ManyToOne(targetEntity: Edition::class, inversedBy: 'books')]
     #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id')]
     public Edition $edition;
 
-    #[ORM\ManyToOne(targetEntity: BookCondition::class)]
+    #[ORM\ManyToOne(targetEntity: BookCondition::class, inversedBy: 'books')]
     #[ORM\JoinColumn(name: 'condition_id', referencedColumnName: 'id')]
     public BookCondition $condition;
 
-    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
     public ?FileSet $imageSet;
 
@@ -48,4 +43,9 @@ class Book
 //    #[ORM\OneToOne(targetEntity: Borrow::class)]
 //    #[ORM\JoinColumn(name: 'current_borrow_id', referencedColumnName: 'id')]
 //    public ?Borrow $currentBorrow;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
 }

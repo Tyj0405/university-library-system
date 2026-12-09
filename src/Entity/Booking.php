@@ -15,11 +15,6 @@ class Booking
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -32,4 +27,9 @@ class Booking
     #[ORM\ManyToOne(targetEntity: Facility::class, inversedBy: 'bookings')]
     #[ORM\JoinColumn(name: 'facility_id', referencedColumnName: 'id', nullable: false)]
     public Facility $facility;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
 }

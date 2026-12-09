@@ -4,16 +4,13 @@ declare(strict_types=1);
 
 namespace App\Entity\Book\Edition;
 
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 class EditionGroupType
 {
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -24,4 +21,15 @@ class EditionGroupType
 
     #[ORM\Column(length: 1024)]
     public string $description;
+
+    /** @var Collection<int, EditionGroup> */
+    #[ORM\OneToMany(targetEntity: EditionGroup::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    public Collection $editionGroups;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->editionGroups = new ArrayCollection();
+    }
+
 }

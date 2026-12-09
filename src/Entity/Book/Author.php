@@ -12,6 +12,7 @@ use App\Entity\Book\Edition\EditionAuthor;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\FileSet;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -22,11 +23,6 @@ class Author
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
-
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -39,11 +35,11 @@ class Author
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
 
-    #[ORM\ManyToOne(targetEntity: AuthorType::class)]
+    #[ORM\ManyToOne(targetEntity: AuthorType::class, inversedBy: 'authors')]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
     public ?AuthorType $type;
 
-    #[ORM\ManyToOne(targetEntity: Gender::class)]
+    #[ORM\ManyToOne(targetEntity: Gender::class, inversedBy: 'authors')]
     #[ORM\JoinColumn(name: 'gender', referencedColumnName: 'id', nullable: true)]
     public ?Gender $gender;
 
@@ -55,7 +51,7 @@ class Author
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
 
-    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
     public FileSet $imageSet;
 
@@ -70,4 +66,12 @@ class Author
     /** @var Collection<int, WorkAuthor> */
     #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $works;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->editionCredits = new ArrayCollection();
+        $this->editions = new ArrayCollection();
+        $this->works = new ArrayCollection();
+    }
 }

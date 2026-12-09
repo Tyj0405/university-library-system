@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -17,10 +18,16 @@ class LibraryCard
     #[ORM\OneToOne(targetEntity: User::class, inversedBy:'libraryCard')]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false)]
     public User $user;
+
     #[ORM\Column]
     public string $cardHolderName;
 
     /** @var Collection<int, CardRenewal> */
     #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy:'libraryCard', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $renewals;
+
+    public function __construct(?int $id = null)
+    {
+        $this->renewals = new ArrayCollection();
+    }
 }

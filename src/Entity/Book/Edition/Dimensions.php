@@ -9,12 +9,14 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Embeddable]
 class Dimensions
 {
-    #[ORM\Column]
-    public int $width;
-
-    #[ORM\Column]
-    public int $height;
-
-    #[ORM\Column]
-    public int $depth;
+    public function __construct(
+        #[ORM\Column]
+        public int $width,
+        #[ORM\Column]
+        public int $height,
+        #[ORM\Column]
+        public int $depth,
+    )
+    {
+    }
 }

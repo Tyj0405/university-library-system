@@ -22,7 +22,7 @@ class EditionAuthor
     #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public Author $author;
 
-    #[ORM\ManyToOne(targetEntity: EditionAuthorType::class)]
+    #[ORM\ManyToOne(targetEntity: EditionAuthorType::class, inversedBy: 'relationships')]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: false)]
     public EditionAuthorType $type;
 

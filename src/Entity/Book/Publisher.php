@@ -8,6 +8,7 @@ use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Publisher\PublisherType;
 use App\Entity\FileSet;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -19,11 +20,6 @@ class Publisher
     use SoftDeleteableEntity;
     use TimestampableEntity;
 
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -32,7 +28,7 @@ class Publisher
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
 
-    #[ORM\ManyToOne(targetEntity: PublisherType::class)]
+    #[ORM\ManyToOne(targetEntity: PublisherType::class, inversedBy: 'publishers')]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
     public ?PublisherType $type;
 
@@ -51,4 +47,10 @@ class Publisher
     /** @var Collection<int, Edition> */
     #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'publisher')]
     public Collection $editions;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->editions = new ArrayCollection();
+    }
 }
