@@ -23,6 +23,7 @@ class LibraryCard
     #[ORM\Column]
     public string $cardHolderName;
 
-    #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy: 'library_card_id', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    /** @var Collection<int, CardRenewal> */
+    #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy:'libraryCard', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $renewals;
 }
