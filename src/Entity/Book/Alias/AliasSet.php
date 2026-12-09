@@ -21,7 +21,7 @@ class AliasSet
     #[ORM\Column]
     public ?int $id;
 
-    #[ORM\OneToOne(targetEntity: Alias::class, mappedBy: 'set')]
+    #[ORM\OneToOne(targetEntity: AliasSetPrimary::class, mappedBy: 'set')]
     public AliasSetPrimary $primary;
 
     /** @var Collection<int, Alias> */

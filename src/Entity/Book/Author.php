@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
+use App\Entity\Book\Author\AuthorCredit;
 use App\Entity\Book\Author\AuthorType;
 use App\Entity\Book\Author\Gender;
 use App\Entity\Book\Edition\EditionAuthor;
@@ -57,6 +58,10 @@ class Author
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
     public FileSet $imageSet;
+
+    /** @var Collection<int, AuthorCredit> */
+    #[ORM\OneToMany(targetEntity: AuthorCredit::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $editionCredits;
 
     /** @var Collection<int, EditionAuthor> */
     #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]

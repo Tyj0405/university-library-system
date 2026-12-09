@@ -46,6 +46,6 @@ class WorkType
      * @var Collection<int, WorkType>
      */
     #[ORM\OneToMany(targetEntity: WorkType::class, mappedBy: 'parent', cascade: ['persist', 'remove'])]
-    #[ORM\OrderBy(['left' => 'ASC'])]
+    #[ORM\OrderBy(['lft' => 'ASC'])]
     public Collection $children;
 }

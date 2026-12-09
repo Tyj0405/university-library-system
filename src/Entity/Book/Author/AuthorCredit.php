@@ -13,7 +13,7 @@ class AuthorCredit
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: AuthorCreditSet::class, inversedBy: 'credits')]
     #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
-    public AuthorCreditSet $setId;
+    public AuthorCreditSet $set;
 
     #[ORM\Id]
     #[ORM\Column]
