@@ -31,19 +31,4 @@ class LibraryCard
     {
         $this->renewals = new ArrayCollection();
     }
-
-    public function addRenewal(CardRenewal $renewal): void
-    {
-        if (!$this->renewals->contains($renewal)) {
-            $this->renewals->add($renewal);
-            $renewal->libraryCard = $this;
-        }
-    }
-
-    public function removeRenewal(CardRenewal $renewal): void
-    {
-        if ($this->renewals->removeElement($renewal)) {
-            // No need to remove the database record manually here.
-        }
-    }
 }
