@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity\Book\Work;
 
+use App\Entity\Book\Work;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -13,11 +15,6 @@ use Gedmo\Mapping\Annotation as Gedmo;
 #[ORM\Entity]
 class WorkType
 {
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -42,10 +39,19 @@ class WorkType
     #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     public ?WorkType $parent;
 
-    /**
-     * @var Collection<int, WorkType>
-     */
+    /** @var Collection<int, WorkType> */
     #[ORM\OneToMany(targetEntity: WorkType::class, mappedBy: 'parent', cascade: ['persist', 'remove'])]
     #[ORM\OrderBy(['lft' => 'ASC'])]
     public Collection $children;
+
+    /** @var Collection<int, Work> */
+    #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    public Collection $works;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->children = new ArrayCollection();
+        $this->works = new ArrayCollection();
+    }
 }

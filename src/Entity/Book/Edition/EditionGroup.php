@@ -8,6 +8,7 @@ use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Author\AuthorCreditSet;
 use App\Entity\Book\Edition;
 use App\Entity\Book\Identifier\IdentifierSet;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -18,11 +19,6 @@ class EditionGroup
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
-
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -36,7 +32,7 @@ class EditionGroup
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
     public AliasSet $aliasSet;
 
-    #[ORM\ManyToOne(targetEntity: EditionGroupType::class)]
+    #[ORM\ManyToOne(targetEntity: EditionGroupType::class, inversedBy: 'editionGroups')]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionGroupType $type;
 
@@ -51,4 +47,10 @@ class EditionGroup
     /** @var Collection<int, Edition> */
     #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'group', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $editions;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->editions = new ArrayCollection();
+    }
 }

@@ -4,16 +4,13 @@ declare(strict_types=1);
 
 namespace App\Entity\Book\Work;
 
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 class WorkAuthorType
 {
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -30,4 +27,14 @@ class WorkAuthorType
 
     #[ORM\Column]
     public string $reverseLinkPhrase;
+
+    /** @var Collection<int, WorkAuthor> */
+    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    public Collection $relationships;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->relationships = new ArrayCollection();
+    }
 }

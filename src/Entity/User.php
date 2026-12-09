@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -21,11 +22,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
-
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -56,12 +52,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(nullable: true)]
     public ?string $authCode;
 
-    #[ORM\OneToOne(targetEntity: LibraryCard::class, mappedBy: 'user')]
+    #[ORM\OneToOne(targetEntity: LibraryCard::class, mappedBy: 'user', cascade: ['persist', 'remove'])]
     public LibraryCard $libraryCard;
 
     /** @var Collection<int, Booking> */
     #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'user', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $bookings;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->bookings = new ArrayCollection();
+    }
 
     #[Override]
     public function getPassword(): ?string

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity\Book;
 
+use App\Entity\Book;
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Author\AuthorCreditSet;
 use App\Entity\Book\Edition\Dimensions;
@@ -14,7 +15,8 @@ use App\Entity\Book\Edition\EditionStatus;
 use App\Entity\Book\Edition\EditionWork;
 use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\FileSet;
-use DateTime;
+use DateTimeImmutable;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -26,11 +28,6 @@ class Edition
     use SoftDeleteableEntity;
     use TimestampableEntity;
 
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -40,7 +37,7 @@ class Edition
     public ?string $disambiguation;
 
     #[ORM\Column(nullable: true)]
-    public ?DateTime $releaseDate;
+    public ?DateTimeImmutable $releaseDate;
 
     #[ORM\ManyToOne(targetEntity: Publisher::class, inversedBy: 'editions')]
     #[ORM\JoinColumn(name: 'publisher_id', referencedColumnName: 'id', nullable: true)]
@@ -55,11 +52,11 @@ class Edition
     #[ORM\Column(nullable: true)]
     public ?int $pages;
 
-    #[ORM\ManyToOne(targetEntity: Edition::class)]
+    #[ORM\ManyToOne(targetEntity: EditionFormat::class, inversedBy: 'editions')]
     #[ORM\JoinColumn(name: 'format_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionFormat $format;
 
-    #[ORM\ManyToOne(targetEntity: EditionStatus::class)]
+    #[ORM\ManyToOne(targetEntity: EditionStatus::class, inversedBy: 'editions')]
     #[ORM\JoinColumn(name: 'status_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionStatus $status;
 
@@ -79,7 +76,7 @@ class Edition
     #[ORM\JoinColumn(name: 'author_credit_set_id', referencedColumnName: 'id', nullable: false)]
     public AuthorCreditSet $authorCreditSet;
 
-    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
     public ?FileSet $imageSet;
 
@@ -90,4 +87,16 @@ class Edition
     /** @var Collection<int, EditionAuthor> */
     #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'edition', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $authors;
+
+    /** @var Collection<int, Book> */
+    #[ORM\OneToMany(targetEntity: Book::class, mappedBy: 'edition', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    public Collection $books;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->works = new ArrayCollection();
+        $this->authors = new ArrayCollection();
+        $this->books = new ArrayCollection();
+    }
 }

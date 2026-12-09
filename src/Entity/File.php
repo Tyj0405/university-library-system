@@ -18,11 +18,6 @@ class File
 {
     use TimestampableEntity;
 
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -46,4 +41,9 @@ class File
     #[ORM\ManyToOne(targetEntity: FileSet::class, inversedBy: 'files')]
     #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public FileSet $set;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
 }

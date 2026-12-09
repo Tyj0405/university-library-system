@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -16,11 +17,6 @@ class Facility
 {
     use SoftDeleteableEntity;
     use TimestampableEntity;
-
-    public function __construct(?int $id = null)
-    {
-        $this->id = $id;
-    }
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -49,4 +45,10 @@ class Facility
     /** @var Collection<int, Booking> */
     #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'facility', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $bookings;
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+        $this->bookings = new ArrayCollection();
+    }
 }
