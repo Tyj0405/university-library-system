@@ -53,7 +53,7 @@ class Author
 
     #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
-    public FileSet $imageSet;
+    public ?FileSet $imageSet;
 
     /** @var Collection<int, AuthorCredit> */
     #[ORM\OneToMany(targetEntity: AuthorCredit::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]

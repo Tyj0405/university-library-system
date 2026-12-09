@@ -42,7 +42,7 @@ class Publisher
 
     #[ORM\ManyToOne(targetEntity: FileSet::class)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
-    public FileSet $imageSet;
+    public ?FileSet $imageSet;
 
     /** @var Collection<int, Edition> */
     #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'publisher')]
