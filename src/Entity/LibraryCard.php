@@ -26,7 +26,7 @@ class LibraryCard
     #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy:'libraryCard', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $renewals;
 
-    public function __construct(?int $id = null)
+    public function __construct()
     {
         $this->renewals = new ArrayCollection();
     }
