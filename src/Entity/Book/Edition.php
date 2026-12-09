@@ -52,7 +52,7 @@ class Edition
     #[ORM\Column(nullable: true)]
     public ?int $pages;
 
-    #[ORM\ManyToOne(targetEntity: Edition::class, inversedBy: 'editions')]
+    #[ORM\ManyToOne(targetEntity: EditionFormat::class, inversedBy: 'editions')]
     #[ORM\JoinColumn(name: 'format_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionFormat $format;
 
