@@ -24,10 +24,26 @@ class LibraryCard
 
     /** @var Collection<int, CardRenewal> */
     #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy:'libraryCard', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OrderBy(['createdAt' => 'ASC'])]
     public Collection $renewals;
 
     public function __construct()
     {
         $this->renewals = new ArrayCollection();
+    }
+
+    public function addRenewal(CardRenewal $renewal): void
+    {
+        if (!$this->renewals->contains($renewal)) {
+            $this->renewals->add($renewal);
+            $renewal->libraryCard = $this;
+        }
+    }
+
+    public function removeRenewal(CardRenewal $renewal): void
+    {
+        if ($this->renewals->removeElement($renewal)) {
+            // No need to remove the database record manually here.
+        }
     }
 }
