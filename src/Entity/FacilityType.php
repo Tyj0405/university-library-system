@@ -23,7 +23,7 @@ class FacilityType
 
     /** @var Collection<int, Facility> */
     #[ORM\OneToMany(targetEntity: Facility::class, mappedBy: 'facilityType', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    public Collection $Facilities;
+    public Collection $facilities;
 
 
 

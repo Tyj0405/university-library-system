@@ -27,4 +27,10 @@ class Booking
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false)]
     public User $user;
 
+    #[ORM\ManyToOne(targetEntity: Facility::class, inversedBy: 'bookings')]
+    #[ORM\JoinColumn(name: 'facility_id', referencedColumnName: 'id', nullable: false)]
+    public Facility $facility;
+
+
+
 }

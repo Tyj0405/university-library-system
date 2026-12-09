@@ -40,7 +40,7 @@ class Facility
 
 
     /** @var Collection<int, Booking> */
-    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'user', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'facility', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $bookings;
 
     #[ORM\ManyToOne(targetEntity: FacilityType::class, inversedBy: 'facilities')]
