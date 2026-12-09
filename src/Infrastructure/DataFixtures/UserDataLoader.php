@@ -11,8 +11,12 @@ use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Persistence\ObjectManager;
+use Override;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+/**
+ * @api
+ */
 final class UserDataLoader extends Fixture
 {
     public function __construct(
@@ -21,6 +25,7 @@ final class UserDataLoader extends Fixture
     {
     }
 
+    #[Override]
     public function load(ObjectManager $manager): void
     {
         $admin = (function () {
