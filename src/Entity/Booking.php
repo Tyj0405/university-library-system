@@ -6,12 +6,15 @@ namespace App\Entity;
 
 
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity]
 class Booking
 {
     use TimestampableEntity;
+    use SoftDeleteableEntity;
+
     public function __construct(?int $id = null)
     {
         $this->id = $id;
