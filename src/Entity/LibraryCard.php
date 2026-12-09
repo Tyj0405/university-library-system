@@ -24,6 +24,7 @@ class LibraryCard
 
     /** @var Collection<int, CardRenewal> */
     #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy:'libraryCard', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OrderBy(['createdAt' => 'ASC'])]
     public Collection $renewals;
 
     public function __construct()
