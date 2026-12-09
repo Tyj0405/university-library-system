@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -38,7 +39,7 @@ class Facility
     #[ORM\Column(nullable: true)]
     public string $description;
 
-    #[ORM\Column]
+    #[ORM\Column(type: Types::TEXT)]
     public string $iCalEvent;
 
 
