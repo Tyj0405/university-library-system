@@ -49,3 +49,23 @@ jobs:
         uses: php-actions/phpstan@v3
         with:
           path: src/ tests/
+
+  doctrine:
+    name: Validate Doctrine schemas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use example env
+        run: |
+          cp "${GITHUB_WORKSPACE}/.env.example" "${GITHUB_WORKSPACE}/.env"
+
+      - name: Composer
+        uses: php-actions/composer@v6
+
+      - name: Run Doctrine schema validate
+        run: php bin/console doctrine:schema:validate --skip-sync
