@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use Gedmo\Timestampable\Traits\TimestampableEntity;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+class LibraryCard
+{
+    use TimestampableEntity;
+
+    #[ORM\Id]
+    #[ORM\OneToOne(targetEntity: User::class, inversedBy:'libraryCard')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false)]
+    public User $user;
+    #[ORM\Column]
+    public string $cardHolderName;
+
+    /** @var Collection<int, CardRenewal> */
+    #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy:'libraryCard', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    public Collection $renewals;
+}
