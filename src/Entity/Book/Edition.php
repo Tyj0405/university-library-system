@@ -60,6 +60,10 @@ class Edition
     #[ORM\JoinColumn(name: 'status_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionStatus $status;
 
+    #[ORM\ManyToOne(targetEntity: Language::class, inversedBy: 'editions')]
+    #[ORM\JoinColumn(name: 'status_id', referencedColumnName: 'id', nullable: true)]
+    public ?Language $language;
+
     #[ORM\ManyToOne(targetEntity: EditionGroup::class, inversedBy: 'editions')]
     #[ORM\JoinColumn(name: 'group_id', referencedColumnName: 'id', nullable: false)]
     public EditionGroup $group;

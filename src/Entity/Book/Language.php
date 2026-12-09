@@ -40,10 +40,15 @@ class Language
     #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'language', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
     public Collection $works;
 
+    /** @var Collection<int, Edition> */
+    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'language', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    public Collection $editions;
+
     public function __construct(?int $id = null)
     {
         $this->id = $id;
         $this->aliases = new ArrayCollection();
         $this->works = new ArrayCollection();
+        $this->editions = new ArrayCollection();
     }
 }
