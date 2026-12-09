@@ -11,7 +11,6 @@ use Gedmo\Timestampable\Traits\TimestampableEntity;
 #[ORM\Entity]
 class Booking
 {
-
     use TimestampableEntity;
     public function __construct(?int $id = null)
     {
@@ -30,7 +29,4 @@ class Booking
     #[ORM\ManyToOne(targetEntity: Facility::class, inversedBy: 'bookings')]
     #[ORM\JoinColumn(name: 'facility_id', referencedColumnName: 'id', nullable: false)]
     public Facility $facility;
-
-
-
 }

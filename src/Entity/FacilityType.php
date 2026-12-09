@@ -10,7 +10,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class FacilityType
 {
-
     public function __construct(?int $id = null)
     {
         $this->id = $id;
@@ -28,9 +27,6 @@ class FacilityType
     public string $description;
 
     /** @var Collection<int, Facility> */
-    #[ORM\OneToMany(targetEntity: Facility::class, mappedBy: 'facilityType', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Facility::class, mappedBy: 'type', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $facilities;
-
-
-
 }
