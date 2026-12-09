@@ -10,10 +10,16 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class FacilityType
 {
+
+    public function __construct(?int $id = null)
+    {
+        $this->id = $id;
+    }
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public int $id;
 
     #[ORM\Column]
     public string $name;

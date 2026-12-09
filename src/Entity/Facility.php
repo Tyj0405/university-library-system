@@ -24,7 +24,7 @@ class Facility
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public readonly ?int $id;
+    public int $id;
 
     #[ORM\Column]
     public string $name;
@@ -38,13 +38,16 @@ class Facility
     #[ORM\Column(nullable: true)]
     public string $description;
 
+    #[ORM\Column]
+    public string $iCalEvent;
+
 
     /** @var Collection<int, Booking> */
     #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'facility', cascade: ['persist', 'remove'], orphanRemoval: true)]
     public Collection $bookings;
 
     #[ORM\ManyToOne(targetEntity: FacilityType::class, inversedBy: 'facilities')]
-    #[ORM\JoinColumn(name: 'facility_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     public FacilityType $facilityType;
 
 
