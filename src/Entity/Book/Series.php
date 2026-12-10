@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Entity\Book;
 
 use App\Entity\Book\Alias\AliasSet;
-use App\Entity\Book\Identifier\IdentifierSet;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -24,7 +23,7 @@ class Series
     public ?int $id;
 
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
     public AliasSet $aliasSet;
 
     #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]

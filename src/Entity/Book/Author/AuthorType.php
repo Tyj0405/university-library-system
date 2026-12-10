@@ -24,7 +24,7 @@ class AuthorType
     public string $description;
 
     /** @var Collection<int, Author> */
-    #[ORM\OneToMany(targetEntity: Author::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Author::class, mappedBy: 'type', fetch: 'EXTRA_LAZY')]
     public Collection $authors;
 
     public function __construct(?int $id = null)

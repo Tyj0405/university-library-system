@@ -23,7 +23,7 @@ class Alias
     public ?Language $language;
 
     #[ORM\ManyToOne(targetEntity: AliasSet::class, inversedBy: 'aliases')]
-    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public AliasSet $set;
 
     public function __construct(?int $id = null)

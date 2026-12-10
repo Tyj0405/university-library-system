@@ -23,7 +23,7 @@ class EditionGroupType
     public string $description;
 
     /** @var Collection<int, EditionGroup> */
-    #[ORM\OneToMany(targetEntity: EditionGroup::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: EditionGroup::class, mappedBy: 'type', fetch: 'EXTRA_LAZY')]
     public Collection $editionGroups;
 
     public function __construct(?int $id = null)

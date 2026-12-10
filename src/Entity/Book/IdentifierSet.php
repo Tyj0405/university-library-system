@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\Book\Identifier;
+namespace App\Entity\Book;
 
-use App\Entity\Book\Identifier;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -18,7 +17,7 @@ class IdentifierSet
     public ?int $id;
 
     /** @var Collection<int, Identifier> */
-    #[ORM\OneToMany(targetEntity: Identifier::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Identifier::class, mappedBy: 'set', cascade: ['persist'], orphanRemoval: true)]
     public Collection $identifiers;
 
     public function __construct(?int $id = null)

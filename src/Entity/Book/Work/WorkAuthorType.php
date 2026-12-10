@@ -29,7 +29,7 @@ class WorkAuthorType
     public string $reverseLinkPhrase;
 
     /** @var Collection<int, WorkAuthor> */
-    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'type', fetch: 'EXTRA_LAZY')]
     public Collection $relationships;
 
     public function __construct(?int $id = null)

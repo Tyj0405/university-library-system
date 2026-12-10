@@ -7,7 +7,7 @@ namespace App\Entity\Book\Edition;
 use App\Entity\Book\Alias\AliasSet;
 use App\Entity\Book\Author\AuthorCreditSet;
 use App\Entity\Book\Edition;
-use App\Entity\Book\Identifier\IdentifierSet;
+use App\Entity\Book\IdentifierSet;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -28,13 +28,13 @@ class EditionGroup
     #[ORM\Column(nullable: true)]
     public ?string $disambiguation;
 
-    #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
-    public AliasSet $aliasSet;
-
     #[ORM\ManyToOne(targetEntity: EditionGroupType::class, inversedBy: 'editionGroups')]
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionGroupType $type;
+
+    #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
+    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
+    public AliasSet $aliasSet;
 
     #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
@@ -45,7 +45,7 @@ class EditionGroup
     public AuthorCreditSet $authorCreditSet;
 
     /** @var Collection<int, Edition> */
-    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'group', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'group', cascade: ['persist', 'remove'])]
     public Collection $editions;
 
     public function __construct(?int $id = null)

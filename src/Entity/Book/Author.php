@@ -9,7 +9,6 @@ use App\Entity\Book\Author\AuthorCredit;
 use App\Entity\Book\Author\AuthorType;
 use App\Entity\Book\Author\Gender;
 use App\Entity\Book\Edition\EditionAuthor;
-use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\FileSet;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -44,7 +43,7 @@ class Author
     public ?Gender $gender;
 
     #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
     public AliasSet $aliasSet;
 
     #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]
@@ -52,19 +51,19 @@ class Author
     public ?IdentifierSet $identifierSet;
 
     #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id', nullable: true)]
     public ?FileSet $imageSet;
 
     /** @var Collection<int, AuthorCredit> */
-    #[ORM\OneToMany(targetEntity: AuthorCredit::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: AuthorCredit::class, mappedBy: 'author', fetch: 'EXTRA_LAZY')]
     public Collection $editionCredits;
 
     /** @var Collection<int, EditionAuthor> */
-    #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'author', fetch: 'EXTRA_LAZY')]
     public Collection $editions;
 
     /** @var Collection<int, WorkAuthor> */
-    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'author', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: WorkAuthor::class, mappedBy: 'author', fetch: 'EXTRA_LAZY')]
     public Collection $works;
 
     public function __construct(?int $id = null)

@@ -13,7 +13,6 @@ use App\Entity\Book\Edition\EditionFormat;
 use App\Entity\Book\Edition\EditionGroup;
 use App\Entity\Book\Edition\EditionStatus;
 use App\Entity\Book\Edition\EditionWork;
-use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\FileSet;
 use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -81,19 +80,19 @@ class Edition
     public AuthorCreditSet $authorCreditSet;
 
     #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id', nullable: true)]
     public ?FileSet $imageSet;
 
     /** @var Collection<int, Work> */
-    #[ORM\OneToMany(targetEntity: EditionWork::class, mappedBy: 'edition', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: EditionWork::class, mappedBy: 'edition', cascade: ['persist'], orphanRemoval: true)]
     public Collection $works;
 
     /** @var Collection<int, EditionAuthor> */
-    #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'edition', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'edition', cascade: ['persist'], orphanRemoval: true)]
     public Collection $authors;
 
     /** @var Collection<int, Book> */
-    #[ORM\OneToMany(targetEntity: Book::class, mappedBy: 'edition', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Book::class, mappedBy: 'edition', fetch: 'EXTRA_LAZY')]
     public Collection $books;
 
     public function __construct(?int $id = null)

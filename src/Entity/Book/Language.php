@@ -33,15 +33,15 @@ class Language
     public ?string $isoCode3;
 
     /** @var Collection<int, Alias> */
-    #[ORM\OneToMany(targetEntity: Alias::class, mappedBy: 'language', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Alias::class, mappedBy: 'language', fetch: 'EXTRA_LAZY')]
     public Collection $aliases;
 
     /** @var Collection<int, Work> */
-    #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'language', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'language', fetch: 'EXTRA_LAZY')]
     public Collection $works;
 
     /** @var Collection<int, Edition> */
-    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'language', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'language', fetch: 'EXTRA_LAZY')]
     public Collection $editions;
 
     public function __construct(?int $id = null)
