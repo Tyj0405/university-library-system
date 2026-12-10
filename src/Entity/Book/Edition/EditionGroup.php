@@ -32,15 +32,15 @@ class EditionGroup
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
     public ?EditionGroupType $type;
 
-    #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: AliasSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
     public AliasSet $aliasSet;
 
-    #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: IdentifierSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
 
-    #[ORM\OneToOne(targetEntity: AuthorCreditSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: AuthorCreditSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'author_credit_set_id', referencedColumnName: 'id', nullable: false)]
     public AuthorCreditSet $authorCreditSet;
 

@@ -35,7 +35,7 @@ class Book
     #[ORM\JoinColumn(name: 'condition_id', referencedColumnName: 'id', nullable: false)]
     public BookCondition $condition;
 
-    #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: FileSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id', nullable: true)]
     public ?FileSet $imageSet;
 
