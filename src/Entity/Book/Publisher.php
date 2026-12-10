@@ -31,15 +31,15 @@ class Publisher
     #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: true)]
     public ?PublisherType $type;
 
-    #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: AliasSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
     public AliasSet $aliasSet;
 
-    #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: IdentifierSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
 
-    #[ORM\ManyToOne(targetEntity: FileSet::class)]
+    #[ORM\OneToOne(targetEntity: FileSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id', nullable: true)]
     public ?FileSet $imageSet;
 

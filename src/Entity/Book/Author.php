@@ -13,6 +13,7 @@ use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\FileSet;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -28,7 +29,7 @@ class Author
     #[ORM\Column]
     public ?int $id;
 
-    #[ORM\Column(length: 1024)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     public ?string $description;
 
     #[ORM\Column(nullable: true)]
@@ -42,15 +43,15 @@ class Author
     #[ORM\JoinColumn(name: 'gender', referencedColumnName: 'id', nullable: true)]
     public ?Gender $gender;
 
-    #[ORM\OneToOne(targetEntity: AliasSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: AliasSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'alias_set_id', referencedColumnName: 'id', nullable: false)]
     public AliasSet $aliasSet;
 
-    #[ORM\OneToOne(targetEntity: IdentifierSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: IdentifierSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'identifier_set_id', referencedColumnName: 'id', nullable: true)]
     public ?IdentifierSet $identifierSet;
 
-    #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
+    #[ORM\OneToOne(targetEntity: FileSet::class, cascade: ['persist'], orphanRemoval: true)]
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id', nullable: true)]
     public ?FileSet $imageSet;
 
