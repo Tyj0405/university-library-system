@@ -6,23 +6,6 @@
     <div class="vstack">
         <h2>Books</h2>
 
-        <div id="books-table">Loading...</div>
+        <twig:Admin:RecordsDataTable id="books-table" datatable="{{ datatable }}" onClickRecordRoute="app_admin_book" />
     </div>
-    <!--suppress ES6UnusedImports -->
-    <script type="module">
-        import { DataTable } from 'datatables.net';
-        import '{{ asset('bundles/datatables/js/datatables.js') }}';
-
-        $(function () {
-            $('#books-table').initDataTables({{ datatable_settings(datatable) }}, {
-                searching: true,
-            }).then(function (dt) {
-                dt.on('click', 'tbody tr', function () {
-                    const data = dt.row(this).data();
-                    if (data === undefined) return;
-                    window.location.href = path('app_admin_book', { id: data[0] });
-                })
-            });
-        })
-    </script>
 {% endblock %}

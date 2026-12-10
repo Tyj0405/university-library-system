@@ -87,7 +87,7 @@ class Edition
     #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id', nullable: true)]
     public ?FileSet $imageSet;
 
-    /** @var Collection<int, Work> */
+    /** @var Collection<int, EditionWork> */
     #[ORM\OneToMany(targetEntity: EditionWork::class, mappedBy: 'edition', cascade: ['persist'], orphanRemoval: true)]
     public Collection $works;
 

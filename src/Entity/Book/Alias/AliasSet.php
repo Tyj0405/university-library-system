@@ -29,4 +29,9 @@ class AliasSet
         $this->id = $id;
         $this->aliases = new ArrayCollection();
     }
+
+    public function getPrimaryAlias(): Alias
+    {
+        return $this->primary->alias;
+    }
 }
