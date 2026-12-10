@@ -5,24 +5,29 @@ declare(strict_types=1);
 namespace App\Infrastructure;
 
 
+use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\NoResultException;
-use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Omines\DataTablesBundle\Adapter\AdapterQuery;
 use Omines\DataTablesBundle\Adapter\Doctrine\ORMAdapter;
 use Omines\DataTablesBundle\Column\AbstractColumn;
+use Override;
+use Traversable;
 
 final class GroupedByORMAdapter extends ORMAdapter
 {
-    protected $hydrationMode;
+    /** @var AbstractQuery::HYDRATE_* */
+    protected int $hydrationMode;
 
+    #[Override]
     public function configure(array $options): void
     {
         parent::configure($options);
 
-        $this->hydrationMode = isset($options['hydrate']) ? $options['hydrate'] : Query::HYDRATE_OBJECT;
+        $this->hydrationMode = $options['hydrate'] ?? AbstractQuery::HYDRATE_OBJECT;
     }
 
+    #[Override]
     protected function prepareQuery(AdapterQuery $query): void
     {
         try {
@@ -36,9 +41,10 @@ final class GroupedByORMAdapter extends ORMAdapter
 
     /**
      * @param AdapterQuery $query
-     * @return \Traversable
+     * @return Traversable<mixed>
      */
-    protected function getResults(AdapterQuery $query): \Traversable
+    #[Override]
+    protected function getResults(AdapterQuery $query): Traversable
     {
         /** @var QueryBuilder $builder */
         $builder = $query->get('qb');
@@ -46,7 +52,6 @@ final class GroupedByORMAdapter extends ORMAdapter
 
         // Apply definitive view state for current 'page' of the table
         foreach ($state->getOrderBy() as list($column, $direction)) {
-            /** @var AbstractColumn $column */
             if ($column->isOrderable()) {
                 $builder->addOrderBy($column->getOrderField(), $direction);
             }

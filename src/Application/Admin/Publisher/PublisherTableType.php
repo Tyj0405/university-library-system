@@ -16,7 +16,9 @@ use Omines\DataTablesBundle\DataTableTypeInterface;
 use Override;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-
+/**
+ * @api
+ */
 final readonly class PublisherTableType implements DataTableTypeInterface
 {
     public function __construct(
