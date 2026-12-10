@@ -3,33 +3,83 @@
 {% block body %}
     <div class="d-flex flex-row min-vh-100">
         <twig:Admin:Sidebar>
-            <ul class="nav nav-fill d-flex mb-auto overflow-auto" style="--bs-nav-link-justify: start">
-                <li class="nav-item">
-                    <twig:NavLink href="/admin/book">
-                        <i class="fa-solid fa-book me-2"></i>
-                        Books
-                    </twig:NavLink>
+            <ul class="nav nav-fill flex-column mb-auto overflow-auto" style="--bs-nav-link-justify: start">
+                <li class="nav-item flex-column">
+                    <twig:CollapseNavLinks href="{{ path('app_admin_books') }}">
+                        <twig:block name="topContent">
+                            <i class="fa-solid fa-book me-2"></i>
+                            Books
+                        </twig:block>
+
+                        <ul class="collapse nav nav-fill flex-column" id="book-nav-collapse"
+                            style="--bs-nav-link-justify: start">
+                            <li class="nav-item">
+                                <twig:NavLink href="{{ path('app_admin_editions') }}">
+                                    <i class="fa-solid fa-book-bookmark me-2"></i>
+                                    Editions
+                                </twig:NavLink>
+                            </li>
+                            <li class="nav-item">
+                                <twig:NavLink href="{{ path('app_admin_edition_groups') }}">
+                                    <i class="fa-solid fa-layer-group me-2"></i>
+                                    Edition Groups
+                                </twig:NavLink>
+                            </li>
+                            <li class="nav-item">
+                                <twig:NavLink href="{{ path('app_admin_works') }}">
+                                    <i class="fa-solid fa-file-pen me-2"></i>
+                                    Works
+                                </twig:NavLink>
+                            </li>
+                            <li class="nav-item">
+                                <twig:NavLink href="{{ path('app_admin_seriess') }}">
+                                    <i class="fa-solid fa-list me-2"></i>
+                                    Series
+                                </twig:NavLink>
+                            </li>
+                            <li class="nav-item">
+                                <twig:NavLink href="{{ path('app_admin_authors') }}">
+                                    <i class="fa-solid fa-user-pen me-2"></i>
+                                    Authors
+                                </twig:NavLink>
+                            </li>
+                            <li class="nav-item">
+                                <twig:NavLink href="{{ path('app_admin_publishers') }}">
+                                    <i class="fa-solid fa-building me-2"></i>
+                                    Publishers
+                                </twig:NavLink>
+                            </li>
+                        </ul>
+
+                        <script>
+                            document.currentScript
+                                .parentNode
+                                .querySelector('.collapse:has(.active)')
+                                .classList
+                                .add('show');
+                        </script>
+                    </twig:CollapseNavLinks>
                 </li>
                 <li class="nav-item">
-                    <twig:NavLink href="/admin/borrow">
+                    <twig:NavLink href="">
                         <i class="fa-solid fa-box-open me-2"></i>
                         Borrows
                     </twig:NavLink>
                 </li>
                 <li class="nav-item">
-                    <twig:NavLink href="/admin/facility">
-                        <i class="fa-solid fa-building me-2"></i>
+                    <twig:NavLink href="">
+                        <i class="fa-solid fa-computer me-2"></i>
                         Facilities
                     </twig:NavLink>
                 </li>
                 <li class="nav-item">
-                    <twig:NavLink href="/admin/enquiry">
+                    <twig:NavLink href="">
                         <i class="fa-solid fa-comment me-2"></i>
                         Enquiries
                     </twig:NavLink>
                 </li>
                 <li class="nav-item">
-                    <twig:NavLink href="/admin/user me-2">
+                    <twig:NavLink href="">
                         <i class="fa-solid fa-users me-2"></i>
                         Users
                     </twig:NavLink>

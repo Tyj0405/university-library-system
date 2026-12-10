@@ -1,0 +1,22 @@
+{% props href %}
+
+<div
+    {% if app.request.pathinfo == href %}
+        class="d-flex nav-link p-0 active"
+    {% else %}
+        class="d-flex nav-link p-0"
+    {% endif %}
+>
+    <twig:NavLink href="{{ href }}">
+        {{ block(outerBlocks.topContent) }}
+    </twig:NavLink>
+
+    <button class="btn-text" type="button" data-bs-toggle="collapse" data-bs-target="#book-nav-collapse"
+            aria-expanded="false" aria-controls="collapseBookNavs">
+        <i class="fa-solid fa-caret-down"></i>
+    </button>
+</div>
+
+<div class="ps-5">
+    {% block content %}{% endblock %}
+</div>
