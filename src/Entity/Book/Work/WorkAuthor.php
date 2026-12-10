@@ -13,12 +13,12 @@ class WorkAuthor
 {
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: Work::class, inversedBy: 'authors')]
-    #[ORM\JoinColumn(name: 'work_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'work_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Work $work;
 
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: Author::class, inversedBy: 'works')]
-    #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Author $author;
 
     #[ORM\ManyToOne(targetEntity: WorkAuthorType::class, inversedBy: 'relationships')]

@@ -20,7 +20,7 @@ class AuthorCreditSet
     public string $beginPhrase;
 
     /** @var Collection<int, AuthorCredit> */
-    #[ORM\OneToMany(targetEntity: AuthorCredit::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: AuthorCredit::class, mappedBy: 'set', cascade: ['persist'], orphanRemoval: true)]
     public Collection $credits;
 
     public function __construct(?int $id = null)

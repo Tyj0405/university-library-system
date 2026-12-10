@@ -29,7 +29,7 @@ class EditionAuthorType
     public string $reverseLinkPhrase;
 
     /** @var Collection<int, EditionAuthor> */
-    #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: EditionAuthor::class, mappedBy: 'type', fetch: 'EXTRA_LAZY')]
     public Collection $relationships;
 
     public function __construct(?int $id = null)

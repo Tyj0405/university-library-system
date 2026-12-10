@@ -39,7 +39,7 @@ class File
     public string $bytes;
 
     #[ORM\ManyToOne(targetEntity: FileSet::class, inversedBy: 'files')]
-    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public FileSet $set;
 
     public function __construct(?int $id = null)

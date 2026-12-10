@@ -21,7 +21,7 @@ class Gender
     public string $label;
 
     /** @var Collection<int, Author> */
-    #[ORM\OneToMany(targetEntity: Author::class, mappedBy: 'gender', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Author::class, mappedBy: 'gender', fetch: 'EXTRA_LAZY')]
     public Collection $authors;
 
     public function __construct(?int $id = null)

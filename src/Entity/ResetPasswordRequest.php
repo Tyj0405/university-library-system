@@ -22,8 +22,8 @@ class ResetPasswordRequest implements ResetPasswordRequestInterface
     public ?int $id;
 
     #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false)]
-    public ?User $user;
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    public User $user;
 
     public function __construct(User $user, DateTimeInterface $expiresAt, string $selector, string $hashedToken)
     {

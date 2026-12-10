@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity\Book\Identifier;
 
+use App\Entity\Book\Identifier;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -53,16 +54,19 @@ abstract class IdentifierType
     #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     public ?IdentifierType $parent;
 
-    /**
-     * @var Collection<int, IdentifierType>
-     */
+    /** @var Collection<int, IdentifierType> */
     #[ORM\OneToMany(targetEntity: IdentifierType::class, mappedBy: 'parent', cascade: ['persist', 'remove'])]
     #[ORM\OrderBy(['lft' => 'ASC'])]
     public Collection $children;
+
+    /** @var Collection<int, Identifier> */
+    #[ORM\OneToMany(targetEntity: Identifier::class, mappedBy: 'type', fetch: 'EXTRA_LAZY')]
+    public Collection $identifiers;
 
     public function __construct(?int $id = null)
     {
         $this->id = $id;
         $this->children = new ArrayCollection();
+        $this->identifiers = new ArrayCollection();
     }
 }

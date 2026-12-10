@@ -24,7 +24,7 @@ class BookCondition
     public string $description;
 
     /** @var Collection<int, Book> */
-    #[ORM\OneToMany(targetEntity: Book::class, mappedBy: 'condition', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Book::class, mappedBy: 'condition', fetch: 'EXTRA_LAZY')]
     public Collection $books;
 
     public function __construct(?int $id = null)

@@ -45,7 +45,7 @@ class WorkType
     public Collection $children;
 
     /** @var Collection<int, Work> */
-    #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Work::class, mappedBy: 'type', fetch: 'EXTRA_LAZY')]
     public Collection $works;
 
     public function __construct(?int $id = null)
