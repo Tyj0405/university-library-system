@@ -1,0 +1,15 @@
+
+{% extends '@User/layout.html.twig' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+    <h2>My Profile</h2>
+
+    <p>{{ user.username }}</p>
+
+    {# Display Library Card Component #}
+    <twig:User:Profile:LibraryCard user="{{ user }}" />
+
+{% endblock %}
