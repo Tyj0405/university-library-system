@@ -13,6 +13,7 @@ use App\Entity\Book\Work\WorkAuthor;
 use App\Entity\FileSet;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -28,7 +29,7 @@ class Author
     #[ORM\Column]
     public ?int $id;
 
-    #[ORM\Column(length: 1024)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     public ?string $description;
 
     #[ORM\Column(nullable: true)]
