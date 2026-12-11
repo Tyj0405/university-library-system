@@ -17,7 +17,7 @@ class FileSet
     public ?int $id;
 
     /** @var Collection<int, File> */
-    #[ORM\OneToMany(targetEntity: File::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: File::class, mappedBy: 'set', cascade: ['persist'], orphanRemoval: true)]
     public Collection $files;
 
     public function __construct(?int $id = null)

@@ -24,7 +24,7 @@ class EditionFormat
     public string $description;
 
     /** @var Collection<int, Edition> */
-    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'format', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Edition::class, mappedBy: 'format', fetch: 'EXTRA_LAZY')]
     public Collection $editions;
 
     public function __construct(?int $id = null)

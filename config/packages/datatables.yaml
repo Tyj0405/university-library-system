@@ -2,12 +2,16 @@
 datatables:
     # Set options, as documented at https://datatables.net/reference/option/
     options:
-        lengthMenu : [10, 25, 50, 100, 250, 500, 1000, 2500]
+        lengthMenu: [ 10, 25, 50, 100, 250, 500, 1000, 2500 ]
         pageLength: 50
         dom: null
 
+    method: GET
+    persist_state: 'query'
+
     template_parameters:
-        className: 'hover row-border nowrap'
+        className: 'table table-striped hover row-border nowrap order-column'
+        columnFilter: 'thead'
 
     # You can for example override this to "tables" to keep the translation domains separated nicely
     translation_domain: 'messages'

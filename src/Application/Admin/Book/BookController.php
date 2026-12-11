@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/admin/book')]
-class BookController extends AbstractController
+final class BookController extends AbstractController
 {
     #[Route('', name: 'app_admin_books')]
     public function index(Request $request, DataTableFactory $dataTableFactory): Response
@@ -31,5 +31,4 @@ class BookController extends AbstractController
     {
         return $this->render('admin/book.html.twig');
     }
-
 }

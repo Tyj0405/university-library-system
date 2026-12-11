@@ -15,7 +15,7 @@ class LibraryCard
     use TimestampableEntity;
 
     #[ORM\Id]
-    #[ORM\OneToOne(targetEntity: User::class, inversedBy:'libraryCard')]
+    #[ORM\OneToOne(targetEntity: User::class, inversedBy: 'libraryCard')]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false)]
     public User $user;
 
@@ -23,7 +23,7 @@ class LibraryCard
     public string $cardHolderName;
 
     /** @var Collection<int, CardRenewal> */
-    #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy:'libraryCard', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: CardRenewal::class, mappedBy: 'libraryCard', cascade: ['persist'], orphanRemoval: true)]
     #[ORM\OrderBy(['createdAt' => 'ASC'])]
     public Collection $renewals;
 

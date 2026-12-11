@@ -30,15 +30,15 @@ class Book
     public ?string $shelfLocation;
 
     #[ORM\ManyToOne(targetEntity: Edition::class, inversedBy: 'books')]
-    #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id', nullable: false)]
     public Edition $edition;
 
     #[ORM\ManyToOne(targetEntity: BookCondition::class, inversedBy: 'books')]
-    #[ORM\JoinColumn(name: 'condition_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'condition_id', referencedColumnName: 'id', nullable: false)]
     public BookCondition $condition;
 
-    #[ORM\OneToOne(targetEntity: FileSet::class, orphanRemoval: true)]
-    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id')]
+    #[ORM\OneToOne(targetEntity: FileSet::class, cascade: ['persist'], orphanRemoval: true)]
+    #[ORM\JoinColumn(name: 'image_set_id', referencedColumnName: 'id', nullable: true)]
     public ?FileSet $imageSet;
 
     /** @var Collection<int, Borrow> */

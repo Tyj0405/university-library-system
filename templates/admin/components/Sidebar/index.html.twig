@@ -1,6 +1,6 @@
-<aside class="vh-100 col-2 bg-1" style="width: 20vw; max-width: 200px;">
-    <nav class="position-fixed navbar vstack flex-shrink-0 px-3 py-5 vh-100" style="width: 20vw; max-width: 200px;">
-        <a class="navbar-brand d-flex flex-row align-items-center p-0" href="/admin">
+<aside class="vh-100 col-2 bg-1" style="width: 20vw; max-width: 16rem;">
+    <nav class="position-fixed navbar vstack flex-shrink-0 px-3 py-5 vh-100" style="width: 20vw; max-width: 16rem;">
+        <a class="navbar-brand d-flex flex-row align-items-center p-0" href="{{ path('app_admin_home') }}">
             <img class="ms-2 me-4" src="" alt width="32" height="32">
             <span class="text-lg">Library</span>
         </a>
@@ -12,16 +12,17 @@
         <hr>
 
         <div>
-            <div class="d-flex flex-row align-items-center text-decoration-none" data-bs-toggle="menu" data-bs-placement="top-start" aria-expanded="false">
+            <div class="d-flex flex-row align-items-center text-decoration-none" data-bs-toggle="menu"
+                 data-bs-placement="top-start" aria-expanded="false">
                 <span class="avatar me-4">
                     <img class="avatar-img" src="" alt>
                 </span>
                 <strong>Username</strong>
             </div>
             <div class="menu">
-                <a class="menu-item" href="/admin/profile">Profile</a>
+                <a class="menu-item" href="">Profile</a>
                 <hr class="menu-divider">
-                <a class="menu-item" href="/logout">Logout</a>
+                <a class="menu-item" href="{{ path('app_logout') }}">Logout</a>
             </div>
         </div>
     </nav>

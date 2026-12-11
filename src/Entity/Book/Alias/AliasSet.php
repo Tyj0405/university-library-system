@@ -17,16 +17,21 @@ class AliasSet
     #[ORM\Column]
     public ?int $id;
 
-    #[ORM\OneToOne(targetEntity: AliasSetPrimary::class, mappedBy: 'set')]
+    #[ORM\OneToOne(targetEntity: AliasSetPrimary::class, mappedBy: 'set', cascade: ['persist'], orphanRemoval: true)]
     public AliasSetPrimary $primary;
 
     /** @var Collection<int, Alias> */
-    #[ORM\OneToMany(targetEntity: Alias::class, mappedBy: 'set', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Alias::class, mappedBy: 'set', cascade: ['persist'], orphanRemoval: true)]
     public Collection $aliases;
 
     public function __construct(?int $id = null)
     {
         $this->id = $id;
         $this->aliases = new ArrayCollection();
+    }
+
+    public function getPrimaryAlias(): Alias
+    {
+        return $this->primary->alias;
     }
 }
