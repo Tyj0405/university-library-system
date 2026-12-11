@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity\Book;
 
-use App\Entity\Book\Identifier\IdentifierSet;
 use App\Entity\Book\Identifier\IdentifierType;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -17,12 +16,12 @@ class Identifier
     #[ORM\Column]
     public ?int $id;
 
-    #[ORM\ManyToOne(targetEntity: IdentifierType::class)]
-    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id')]
+    #[ORM\ManyToOne(targetEntity: IdentifierType::class, inversedBy: 'identifiers')]
+    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: false)]
     public IdentifierType $type;
 
     #[ORM\ManyToOne(targetEntity: IdentifierSet::class, inversedBy: 'identifiers')]
-    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public IdentifierSet $set;
 
     #[ORM\Column]

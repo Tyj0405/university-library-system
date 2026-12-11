@@ -19,7 +19,7 @@ class CardRenewal
     public ?int $id;
 
     #[ORM\ManyToOne(targetEntity: LibraryCard::class, inversedBy: 'renewals')]
-    #[ORM\JoinColumn(name: 'library_card_id', referencedColumnName: 'user_id', nullable: false)]
+    #[ORM\JoinColumn(name: 'library_card_id', referencedColumnName: 'user_id', nullable: false, onDelete: 'CASCADE')]
     public LibraryCard $libraryCard;
 
     #[ORM\Column]

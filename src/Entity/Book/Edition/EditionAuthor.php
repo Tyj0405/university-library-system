@@ -14,12 +14,12 @@ class EditionAuthor
 {
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: Edition::class, inversedBy: 'authors')]
-    #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Edition $edition;
 
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: Author::class, inversedBy: 'editions')]
-    #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Author $author;
 
     #[ORM\ManyToOne(targetEntity: EditionAuthorType::class, inversedBy: 'relationships')]

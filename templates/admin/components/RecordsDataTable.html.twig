@@ -1,0 +1,16 @@
+<div id="{{ id }}" {{ attributes }}>Loading...</div>
+
+<!--suppress ES6UnusedImports -->
+<script type="module">
+    import { DataTable } from 'datatables.net';
+    import '{{ asset('bundles/datatables/js/datatables.js') }}';
+
+    $(function () {
+        $('#{{ id }}').initDataTables({{ datatable_settings(datatable) }}, {
+            searching: true,
+            createdRow: function( row, _1, _2) {
+                $(row).addClass('position-relative');
+            }
+        });
+    })
+</script>

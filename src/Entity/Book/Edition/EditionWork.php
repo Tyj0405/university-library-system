@@ -13,12 +13,12 @@ class EditionWork
 {
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: Edition::class, inversedBy: 'works')]
-    #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'edition_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Edition $edition;
 
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: Work::class, inversedBy: 'editions')]
-    #[ORM\JoinColumn(name: 'work_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'work_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Work $work;
 
     #[ORM\Id]

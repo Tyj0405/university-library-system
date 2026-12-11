@@ -40,9 +40,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(length: 255)]
     public string $password;
 
-    /**
-     * @var array<string>
-     */
+    /** @var array<string> */
     #[ORM\Column]
     public array $roles = [];
 
@@ -52,11 +50,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(nullable: true)]
     public ?string $authCode;
 
-    #[ORM\OneToOne(targetEntity: LibraryCard::class, mappedBy: 'user', cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(targetEntity: LibraryCard::class, mappedBy: 'user', cascade: ['persist'], orphanRemoval: true)]
     public LibraryCard $libraryCard;
 
     /** @var Collection<int, Booking> */
-    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'user', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'user', cascade: ['persist'], orphanRemoval: true)]
     public Collection $bookings;
 
     public function __construct(?int $id = null)

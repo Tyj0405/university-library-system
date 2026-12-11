@@ -27,13 +27,12 @@ class Booking
     #[ORM\Column]
     public DateTimeImmutable $endAt;
 
-
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'bookings')]
-    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public User $user;
 
     #[ORM\ManyToOne(targetEntity: Facility::class, inversedBy: 'bookings')]
-    #[ORM\JoinColumn(name: 'facility_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\JoinColumn(name: 'facility_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Facility $facility;
 
     public function __construct(?int $id = null)

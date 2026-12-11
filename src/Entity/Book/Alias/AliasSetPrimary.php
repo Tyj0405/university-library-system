@@ -12,10 +12,10 @@ class AliasSetPrimary
 {
     #[ORM\Id]
     #[ORM\OneToOne(targetEntity: AliasSet::class, inversedBy: 'primary')]
-    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public AliasSet $set;
 
     #[ORM\OneToOne(targetEntity: Alias::class)]
-    #[ORM\JoinColumn(name: 'alias_id', referencedColumnName: 'id', unique: true)]
+    #[ORM\JoinColumn(name: 'alias_id', referencedColumnName: 'id', unique: true, nullable: false, onDelete: 'CASCADE')]
     public Alias $alias;
 }

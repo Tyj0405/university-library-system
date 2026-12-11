@@ -39,11 +39,11 @@ class Facility
     public string $iCalEvent;
 
     #[ORM\ManyToOne(targetEntity: FacilityType::class, inversedBy: 'facilities')]
-    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'type_id', referencedColumnName: 'id', nullable: false)]
     public FacilityType $type;
 
     /** @var Collection<int, Booking> */
-    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'facility', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'facility', cascade: ['persist'], orphanRemoval: true)]
     public Collection $bookings;
 
     public function __construct(?int $id = null)

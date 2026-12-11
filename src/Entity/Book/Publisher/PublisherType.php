@@ -24,7 +24,7 @@ class PublisherType
     public string $description;
 
     /** @var Collection<int, Publisher> */
-    #[ORM\OneToMany(targetEntity: Publisher::class, mappedBy: 'type', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Publisher::class, mappedBy: 'type', fetch: 'EXTRA_LAZY')]
     public Collection $publishers;
 
     public function __construct(?int $id = null)

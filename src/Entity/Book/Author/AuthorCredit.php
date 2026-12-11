@@ -12,7 +12,7 @@ class AuthorCredit
 {
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: AuthorCreditSet::class, inversedBy: 'credits')]
-    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'set_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public AuthorCreditSet $set;
 
     #[ORM\Id]
@@ -20,7 +20,7 @@ class AuthorCredit
     public int $position;
 
     #[ORM\ManyToOne(targetEntity: Author::class, inversedBy: 'editionCredits')]
-    #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     public Author $author;
 
     #[ORM\Column]
