@@ -22,7 +22,8 @@
             <div class="menu">
                 <a class="menu-item" href="">Profile</a>
                 <hr class="menu-divider">
-                {{ include('@Login/snippets/logout_form.html.twig', {button_class: 'menu-item w-100 text-start border-0 bg-transparent'}) }}
+
+                <twig:LogoutLink class="menu-item w-100 text-start border-0 bg-transparent" />
             </div>
         </div>
     </nav>

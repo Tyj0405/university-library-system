@@ -45,5 +45,7 @@
 </form>
 
 <div class="cancel">
-    {{ include('@Login/snippets/logout_form.html.twig', {label: 'cancel'|trans({}, 'SchebTwoFactorBundle')}) }}
+    <twig:LogoutLink>
+        {{ 'cancel'|trans({}, 'SchebTwoFactorBundle') }}
+    </twig:LogoutLink>
 </div>
