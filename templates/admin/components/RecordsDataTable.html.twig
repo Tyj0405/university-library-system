@@ -11,7 +11,14 @@
     import '{{ asset('bundles/datatables/js/datatables.js') }}';
 
     $(function () {
-        $('#{{ id }}').initDataTables({{ datatable_settings(datatable) }}, {
+        const table = $('#{{ id }}');
+        const config = {{ datatable_settings(datatable) }};
+        const sourceUrl = table.attr('data-source-url');
+        if (sourceUrl) {
+            config.url = sourceUrl;
+        }
+
+        table.initDataTables(config, {
             searching: true,
             {% if createUrl %}
             layout: {
