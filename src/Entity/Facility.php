@@ -33,7 +33,7 @@ class Facility
     public string $status;
 
     #[ORM\Column(nullable: true)]
-    public string $description;
+    public ?string $description;
 
     #[ORM\Column(type: Types::TEXT)]
     public string $iCalEvent;
