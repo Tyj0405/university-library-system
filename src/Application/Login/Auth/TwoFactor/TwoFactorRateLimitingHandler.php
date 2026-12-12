@@ -24,6 +24,7 @@ final readonly class TwoFactorRateLimitingHandler implements AuthenticationFailu
     ) {
     }
 
+    #[\Override]
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
     {
         $token = $this->security->getToken();
