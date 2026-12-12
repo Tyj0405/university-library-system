@@ -22,12 +22,8 @@ class FacilityTypeController extends AbstractController
     #[Route('', name: 'app_admin_facilityType_index', methods: ['GET'])]
     public function index(Request $request, DataTableFactory $dataTableFactory): Response
     {
-        $isDataRequest = $request->isXmlHttpRequest();
-        if (!$isDataRequest && $request->headers->get('Turbo-Frame') !== 'facility-types-frame') {
-            return $this->redirectToRoute('app_admin_facility');
-        }
-
         $table = $dataTableFactory->createFromType(FacilityTypeTableType::class)
+            ->setName('facility_types_datatables')
             ->setPersistState('session')
             ->handleRequest($request);
 
