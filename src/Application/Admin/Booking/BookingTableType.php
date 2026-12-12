@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\Admin\Booking;
+
+use App\Entity\Booking;
+use Doctrine\ORM\QueryBuilder;
+use Omines\DataTablesBundle\Adapter\Doctrine\ORM\SearchCriteriaProvider;
+use Omines\DataTablesBundle\Adapter\Doctrine\ORMAdapter;
+use Omines\DataTablesBundle\Column\DateTimeColumn;
+use Omines\DataTablesBundle\Column\TextColumn;
+use Omines\DataTablesBundle\DataTable;
+use Omines\DataTablesBundle\DataTableTypeInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+
+final readonly class BookingTableType implements DataTableTypeInterface
+{
+    public function __construct(private UrlGeneratorInterface $urlGenerator)
+    {
+    }
+
+    #[Override]
+    public function configure(DataTable $dataTable, array $options): void
+    {
+        $dataTable
+            ->add('id', TextColumn::class, ['label' => 'ID', 'render' => $this->renderBookingLink(...),])
+            ->add('name', TextColumn::class, ['label' => 'Facility', 'field' => 'facility.name'])
+            ->add('username', TextColumn::class, ['label' => 'Booked by', 'field' => 'user.username'])
+            ->add('startAt', DateTimeColumn::class, [
+                'label' => 'Start time',
+                'format' => 'd M Y H:i',
+                'globalSearchable' => false,
+            ])
+            ->add('endAt', DateTimeColumn::class, [
+                'label' => 'End time',
+                'format' => 'd M Y H:i',
+                'globalSearchable' => false,
+            ])
+            ->add('status', TextColumn::class, ['label' => 'Status', 'propertyPath' => 'status'])
+            ->createAdapter(ORMAdapter::class, [
+                'entity' => Booking::class,
+                'query' => [
+                    static function (QueryBuilder $builder): void {
+                        $builder
+                            ->select('booking', 'facility', 'user')
+                            ->from(Booking::class, 'booking')
+                            ->join('booking.facility', 'facility')
+                            ->join('booking.user', 'user');
+                    },
+                    new SearchCriteriaProvider(),
+                ],
+            ]);
+    }
+
+    private function renderBookingLink(string $id): string
+    {
+        $url = $this->urlGenerator->generate('app_admin_booking_view', ['id' => $id]);
+
+        return sprintf(
+            '<a class="stretched-link theme-inverse underline-opacity-20 hover:underline-opacity-100" href="%s">#%s</a>',
+            htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE),
+            $id,
+        );
+    }
+}
