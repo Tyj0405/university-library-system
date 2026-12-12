@@ -11,6 +11,7 @@ use Omines\DataTablesBundle\Column\TextColumn;
 use Omines\DataTablesBundle\Column\TwigColumn;
 use Omines\DataTablesBundle\DataTable;
 use Omines\DataTablesBundle\DataTableTypeInterface;
+use Override;
 
 final readonly class FacilityTypeTableType implements DataTableTypeInterface
 {

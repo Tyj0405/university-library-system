@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Admin\Facility;
 
+use App\Application\Admin\FacilityType\FacilityTypeTableType;
 use App\Entity\Facility;
 use DateTime;
 use DateTimeImmutable;
@@ -30,6 +31,15 @@ class FacilityController extends AbstractController
     #[Route('', name: 'app_admin_facility', methods: ['GET'])]
     public function index(Request $request, DataTableFactory $dataTableFactory): Response
     {
+        $table = $dataTableFactory->createFromType(FacilityTypeTableType::class)
+            ->setName('facility_types_datatables')
+            ->setPersistState('session')
+            ->handleRequest($request);
+
+        if ($table->isCallback()) {
+            return $table->getResponse();
+        }
+
         $table = $dataTableFactory->createFromType(FacilityTableType::class)
             ->handleRequest($request);
 
