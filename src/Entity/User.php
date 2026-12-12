@@ -51,16 +51,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     public ?string $authCode;
 
     #[ORM\OneToOne(targetEntity: LibraryCard::class, mappedBy: 'user', cascade: ['persist'], orphanRemoval: true)]
-    public LibraryCard $libraryCard;
+    public ?LibraryCard $libraryCard;
 
     /** @var Collection<int, Booking> */
-    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'user', cascade: ['persist'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'user', cascade: ['persist'], fetch: 'EXTRA_LAZY', orphanRemoval: true)]
     public Collection $bookings;
+
+    /** @var Collection<int, Borrow> */
+    #[ORM\OneToMany(targetEntity: Borrow::class, mappedBy: 'user', cascade: ['persist'], fetch: 'EXTRA_LAZY', orphanRemoval: true)]
+    public Collection $borrows;
 
     public function __construct(?int $id = null)
     {
         $this->id = $id;
         $this->bookings = new ArrayCollection();
+        $this->borrows = new ArrayCollection();
     }
 
     #[Override]
