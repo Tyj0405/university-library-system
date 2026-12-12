@@ -43,6 +43,8 @@ class FacilityController extends AbstractController
     #[Route('/{id}', name: 'app_admin_facility_view', methods: ['GET'])]
     public function view(Facility $facility): Response
     {
+        $this->checkNotDeleted($facility);
+
         return $this->render('admin/facility/view.html.twig', [
             'facility' => $facility,
             'schedule' => $this->ical->readICal($facility->iCalEvent),
@@ -55,10 +57,6 @@ class FacilityController extends AbstractController
         $dto = new CreateFacilityDto();
         $dto->weekStart = new DateTimeImmutable();
         $form = $this->createForm(CreateFacilityDto::class, $dto);
-
-        foreach (['weekStart', 'repeatWeeks', 'operatingHours', 'excludedDates'] as $field) {
-            $form->remove($field);
-        }
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -79,6 +77,8 @@ class FacilityController extends AbstractController
     #[Route('/{id}/modify', name: 'app_admin_facility_modify', methods: ['GET', 'POST'])]
     public function edit(Facility $facility, Request $request, EntityManagerInterface $em): Response
     {
+        $this->checkNotDeleted($facility);
+
         $dto = $this->ical->readICal($facility->iCalEvent);
         $this->mapper->map($facility, $dto);
 
@@ -106,6 +106,8 @@ class FacilityController extends AbstractController
     #[Route('/{id}/delete', name: 'app_admin_facility_delete', methods: ['GET', 'POST'])]
     public function delete(Facility $facility, Request $request, EntityManagerInterface $em): Response
     {
+        $this->checkNotDeleted($facility);
+
         $form = $this->createFormBuilder(null, ['csrf_token_id' => 'delete_facility_' . $facility->id])
             ->getForm();
 
@@ -120,5 +122,12 @@ class FacilityController extends AbstractController
         }
 
         return $this->render('admin/facility/delete.html.twig', ['facility' => $facility, 'form' => $form]);
+    }
+
+    private function checkNotDeleted(Facility $facility): void
+    {
+        if ($facility->isDeleted()) {
+            throw $this->createNotFoundException('Facility not found.');
+        }
     }
 }
