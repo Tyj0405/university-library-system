@@ -31,7 +31,7 @@ final readonly class FacilityTypeTableType implements DataTableTypeInterface
             ->add('actions', TwigColumn::class, [
                 'label' => 'Actions',
                 'field' => 'facilityType.id',
-                'template' => 'admin/facility/_type_actions.html.twig',
+                'template' => 'admin/components/_type_actions.html.twig',
                 'orderable' => false,
                 'searchable' => false,
                 'globalSearchable' => false,
