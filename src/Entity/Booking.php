@@ -39,4 +39,14 @@ class Booking
     {
         $this->id = $id;
     }
+
+    public function isCancelled(): bool
+    {
+        return $this->isDeleted();
+    }
+
+    public function getStatus(): string
+    {
+        return $this->isCancelled() ? 'Cancelled' : 'Booked';
+    }
 }
