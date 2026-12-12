@@ -37,7 +37,7 @@ class BookingController extends AbstractController
     }
 
     #[Route('/{id}/cancel', name: 'app_admin_booking_cancel', methods: ['GET', 'POST'])]
-    public function cancel(Booking $booking, Request $request, BookingCancellation $cancellation): Response
+    public function cancel(Booking $booking, Request $request, BookingCancellationServices $cancellation): Response
     {
         if ($booking->isCancelled()) {
             return $this->redirectToRoute('app_admin_booking_view', ['id' => $booking->id], Response::HTTP_SEE_OTHER);

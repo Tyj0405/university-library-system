@@ -12,7 +12,7 @@
         <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 border-bottom pb-4 mb-4">
             <div class="d-flex align-items-center flex-wrap gap-3">
                 <h1 class="mb-0">Booking #{{ booking.id }}</h1>
-                <span class="badge rounded-pill {{ booking.cancelled ? 'theme-secondary' : 'theme-success' }}">{{ booking.status }}</span>
+                <span class="badge rounded-pill {{ booking.cancelled ? 'theme-secondary' : 'theme-success' }}">{{ booking.status.label() }}</span>
             </div>
             {% if not booking.cancelled %}
                 <a href="{{ path('app_admin_booking_cancel', {id: booking.id}) }}" class="btn btn-outline theme-danger">Cancel booking</a>

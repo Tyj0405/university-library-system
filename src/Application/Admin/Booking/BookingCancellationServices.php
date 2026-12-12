@@ -10,7 +10,7 @@ use DateTime;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 
-final readonly class BookingCancellation
+final readonly class BookingCancellationServices
 {
     public function __construct(
         private EntityManagerInterface $em,
@@ -32,7 +32,7 @@ final readonly class BookingCancellation
         });
 
         if ($changed) {
-            $this->eventHub->publish(new BookingCancelled($booking->id));
+            $this->eventHub->publish(new BookingCancelledEvent($booking->id));
         }
 
         return $changed;

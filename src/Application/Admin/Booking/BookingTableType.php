@@ -37,7 +37,10 @@ final readonly class BookingTableType implements DataTableTypeInterface
                 'format' => 'd M Y H:i',
                 'globalSearchable' => false,
             ])
-            ->add('status', TextColumn::class, ['label' => 'Status', 'propertyPath' => 'status'])
+            ->add('status', TextColumn::class, [
+                'label' => 'Status',
+                'data' => static fn (Booking $booking): string => $booking->getStatus()->label(),
+            ])
             ->createAdapter(ORMAdapter::class, [
                 'entity' => Booking::class,
                 'query' => [

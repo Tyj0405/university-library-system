@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-
+use App\Entity\Booking\BookingStatus;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -45,8 +45,8 @@ class Booking
         return $this->isDeleted();
     }
 
-    public function getStatus(): string
+    public function getStatus(): BookingStatus
     {
-        return $this->isCancelled() ? 'Cancelled' : 'Booked';
+        return $this->isCancelled() ? BookingStatus::Cancelled : BookingStatus::Booked;
     }
 }

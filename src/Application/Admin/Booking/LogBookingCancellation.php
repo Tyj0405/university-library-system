@@ -12,7 +12,7 @@ final readonly class LogBookingCancellation
     {
     }
 
-    public function __invoke(BookingCancelled $event): void
+    public function __invoke(BookingCancelledEvent $event): void
     {
         $this->logger->info('Booking cancelled.', ['booking_id' => $event->bookingId]);
     }

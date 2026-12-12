@@ -24,4 +24,4 @@ services:
     # please note that last definitions always *replace* previous ones
     App\EventHub:
         calls:
-            - subscribe: ['App\Application\Admin\Booking\BookingCancelled', '@App\Application\Admin\Booking\LogBookingCancellation']
+            - subscribe: ['App\Application\Admin\Booking\BookingCancelledEvent', '@App\Application\Admin\Booking\LogBookingCancellation']
