@@ -1,0 +1,12 @@
+<turbo-frame id="facility-types-frame">
+    {% for message in app.flashes('facility_type_success') %}
+        <p role="status" class="alert theme-success">{{ message }}</p>
+    {% endfor %}
+    <twig:Admin:RecordsDataTable
+        id="facility-types-table"
+        datatable="{{ datatable }}"
+        data-source-url="{{ path('app_admin_facilityType_index') }}"
+        createUrl="{{ path('app_admin_facilityType_create') }}"
+        createLabel="Create type"
+    />
+</turbo-frame>
