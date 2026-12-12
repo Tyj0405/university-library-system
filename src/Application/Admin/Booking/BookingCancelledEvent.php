@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Application\Admin\Booking;
 
-final readonly class BookingCancelledEvent
+use Symfony\Contracts\EventDispatcher\Event;
+
+final class BookingCancelledEvent extends Event
 {
-    public function __construct(public int $bookingId)
+    public function __construct(public readonly int $bookingId)
     {
     }
 }

@@ -21,6 +21,7 @@ final readonly class BookingCancellationServices
     public function cancel(Booking $booking): bool
     {
         $changed = $this->em->wrapInTransaction(function () use ($booking): bool {
+            // Another request may have cancelled this booking since the controller loaded it.
             $this->em->refresh($booking, LockMode::PESSIMISTIC_WRITE);
             if ($booking->isCancelled()) {
                 return false;

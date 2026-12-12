@@ -12,6 +12,7 @@ use Omines\DataTablesBundle\Column\DateTimeColumn;
 use Omines\DataTablesBundle\Column\TextColumn;
 use Omines\DataTablesBundle\DataTable;
 use Omines\DataTablesBundle\DataTableTypeInterface;
+use Override;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final readonly class BookingTableType implements DataTableTypeInterface
@@ -24,7 +25,7 @@ final readonly class BookingTableType implements DataTableTypeInterface
     public function configure(DataTable $dataTable, array $options): void
     {
         $dataTable
-            ->add('id', TextColumn::class, ['label' => 'ID', 'render' => $this->renderBookingLink(...),])
+            ->add('id', TextColumn::class, ['label' => 'ID', 'render' => $this->GenerateLink(...)])
             ->add('name', TextColumn::class, ['label' => 'Facility', 'field' => 'facility.name'])
             ->add('username', TextColumn::class, ['label' => 'Booked by', 'field' => 'user.username'])
             ->add('startAt', DateTimeColumn::class, [
@@ -56,14 +57,10 @@ final readonly class BookingTableType implements DataTableTypeInterface
             ]);
     }
 
-    private function renderBookingLink(string $id): string
+    private function GenerateLink(string $id): string
     {
-        $url = $this->urlGenerator->generate('app_admin_booking_view', ['id' => $id]);
+        $href = $this->urlGenerator->generate('app_admin_booking_view', ['id' => $id]);
 
-        return sprintf(
-            '<a class="stretched-link theme-inverse underline-opacity-20 hover:underline-opacity-100" href="%s">#%s</a>',
-            htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE),
-            $id,
-        );
+        return "<a class='stretched-link theme-inverse underline-opacity-20 hover:underline-opacity-100' href='$href'>#$id</a>";
     }
 }

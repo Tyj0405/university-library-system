@@ -20,7 +20,6 @@ class BookingController extends AbstractController
     public function index(Request $request, DataTableFactory $dataTableFactory): Response
     {
         $table = $dataTableFactory->createFromType(BookingTableType::class)
-            ->setPersistState('session')
             ->handleRequest($request);
 
         if ($table->isCallback()) {
